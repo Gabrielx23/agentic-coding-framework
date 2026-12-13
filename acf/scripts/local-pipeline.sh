@@ -9,12 +9,14 @@
 #
 # Usage:
 #   sh acf/scripts/local-pipeline.sh [--check-cmd "npm test"] [--pr-body pr.md] [--record-metrics]
+#   sh acf/scripts/local-pipeline.sh --install-hook
 
 set -eu
 
 CHECK_CMD=""
 PR_BODY=""
 RECORD_METRICS=0
+INSTALL_HOOK=0
 JOB_TYPE="build-from-spec"
 TOKENS="0"
 COST="0.00"
@@ -27,6 +29,7 @@ while [ $# -gt 0 ]; do
     --check-cmd) CHECK_CMD="${2:?--check-cmd needs a command}"; shift 2 ;;
     --pr-body) PR_BODY="${2:?--pr-body needs a file}"; shift 2 ;;
     --record-metrics) RECORD_METRICS=1; shift ;;
+    --install-hook) INSTALL_HOOK=1; shift ;;
     --job-type) JOB_TYPE="${2:?--job-type needs a value}"; shift 2 ;;
     --tokens) TOKENS="${2:?--tokens needs a number}"; shift 2 ;;
     --cost) COST="${2:?--cost needs a number}"; shift 2 ;;
@@ -35,6 +38,7 @@ while [ $# -gt 0 ]; do
     --approved) APPROVED="${2:?--approved needs true|false}"; shift 2 ;;
     -h|--help)
       printf 'Usage: %s [--check-cmd <cmd>] [--pr-body <file>] [--record-metrics --job-type <t> --tokens <n> --cost <usd> --budget <usd>]\n' "$0"
+      printf '       %s --install-hook\n' "$0"
       exit 0
       ;;
     *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
@@ -42,6 +46,22 @@ while [ $# -gt 0 ]; do
 done
 
 say() { printf '[acf-local] %s\n' "$*"; }
+
+if [ "$INSTALL_HOOK" -eq 1 ]; then
+  [ -d ".git/hooks" ] || { printf 'Error: .git/hooks not found. Run from a Git repository root.\n' >&2; exit 1; }
+  HOOK=".git/hooks/pre-push"
+  if [ -f "$HOOK" ] && grep -q 'acf/scripts/local-pipeline.sh' "$HOOK"; then
+    say "pre-push hook already calls acf/scripts/local-pipeline.sh."
+    exit 0
+  fi
+  if [ ! -f "$HOOK" ]; then
+    printf '#!/bin/sh\nset -eu\n' > "$HOOK"
+  fi
+  printf '\n# ACF local pipeline\nsh acf/scripts/local-pipeline.sh\n' >> "$HOOK"
+  chmod +x "$HOOK"
+  say "Installed pre-push hook at $HOOK."
+  exit 0
+fi
 
 # 1. Knowledge base check
 if [ -d "acf-project/kb" ] && [ -f "acf/scripts/kb-index.sh" ]; then

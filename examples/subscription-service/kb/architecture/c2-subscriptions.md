@@ -1,4 +1,18 @@
+---
+id: c2-subscriptions
+type: architecture
+level: c2
+context: subscriptions
+status: unconfirmed
+approver: pending
+tags: [architecture, c2, subscriptions]
+links: ["[[c1-subscriptions]]", "[[subscriptions]]", "[[ADR-001-aggregate-boundaries]]"]
+updated: 2026-10-01
+---
+
 # Subscriptions – C2
+
+Technology choices (`?`) are unconfirmed until a person picks the stack.
 
 ```mermaid
 C4Container

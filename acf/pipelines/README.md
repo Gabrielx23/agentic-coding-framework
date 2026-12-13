@@ -3,10 +3,13 @@
 ACF works with **CI**, **local-only** (no CI required), or **both**.
 
 ## 1. Local-only / pre-push pipeline (zero CI)
-Run locally after any task or wire into `.git/hooks/pre-push`:
+Run locally after any task, or install automatically as a Git `pre-push` hook:
 
 ```sh
-# Optional: put your project's test/lint commands in acf-project/local-checks.sh
+# Install automatic pre-push hook
+sh acf/scripts/local-pipeline.sh --install-hook
+
+# Or run manually (put project test/lint commands in acf-project/local-checks.sh)
 sh acf/scripts/local-pipeline.sh --check-cmd "npm test" --record-metrics --tokens 45000 --cost 1.10 --budget 3.00
 ```
 

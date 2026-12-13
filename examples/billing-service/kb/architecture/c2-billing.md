@@ -1,6 +1,18 @@
+---
+id: c2-billing
+type: architecture
+level: c2
+context: billing
+status: confirmed
+approver: Tech lead (example)
+tags: [architecture, c2, billing]
+links: ["[[c1-billing]]", "[[billing]]", "[[ADR-001-status-field]]"]
+updated: 2026-10-01
+---
+
 # Billing service – C2
 
-Evidence for containers: deployment files and entry points in the example case study. Unconfirmed items must stay marked until a person confirms them.
+Evidence for containers: deployment files and entry points in the example case study.
 
 ```mermaid
 C4Container

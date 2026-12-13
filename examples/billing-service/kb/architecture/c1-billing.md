@@ -1,6 +1,18 @@
+---
+id: c1-billing
+type: architecture
+level: c1
+context: billing
+status: confirmed
+approver: Finance domain expert (example)
+tags: [architecture, c1, billing]
+links: ["[[c2-billing]]", "[[billing]]"]
+updated: 2026-10-01
+---
+
 # Billing service – C1
 
-Evidence for deployable system: repository root. Actor roles: person: Finance domain expert (example).
+Evidence for deployable system: repository root. Actor roles: `person: Finance domain expert (example)`.
 
 ```mermaid
 C4Context

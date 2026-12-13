@@ -1,6 +1,12 @@
 # Coding standards
 
-Keep this file short. Let linters, formatters, and type checkers enforce mechanical rules; list only conventions tools cannot check.
+Keep this file short. Let linters, formatters, and type checkers enforce mechanical rules; list only principles and conventions tools cannot check.
+
+## Core principles
+- **Deep modules:** Hide complexity behind small, clear interfaces. Avoid shallow wrappers that only forward calls.
+- **Locality of Behaviour (LoB):** Keep related behaviour, rules, and tests close together so a change is easy to understand in one place.
+- **KISS:** Choose the simplest solution that satisfies the ticket cleanly; avoid unnecessary indirection.
+- **YAGNI:** Implement only what the ticket asks for—no speculative features, unused options, or premature generalizations.
 
 ## Stack & tooling
 - Language / runtime: [fill]

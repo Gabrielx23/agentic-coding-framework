@@ -103,8 +103,14 @@ TMP=$(mktemp -d 2>/dev/null || mktemp -d -t acf)
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
 case "$REF" in
-  v[0-9]*) URL="https://codeload.github.com/$REPO/tar.gz/refs/tags/$REF" ;;
-  *)       URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$REF" ;;
+  v[0-9]*)
+    URL="https://codeload.github.com/$REPO/tar.gz/refs/tags/$REF"
+    FALLBACK_URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$REF"
+    ;;
+  *)
+    URL="https://codeload.github.com/$REPO/tar.gz/refs/heads/$REF"
+    FALLBACK_URL=""
+    ;;
 esac
 
 say "ACF installer"
@@ -114,7 +120,13 @@ say "  Project: $DIR"
 [ "$DRY_RUN" -eq 1 ] && say "  Mode:    dry run (no changes)"
 say ""
 
-fetch "$URL" "$TMP/acf.tar.gz" || fail "Download failed: $URL"
+if ! fetch "$URL" "$TMP/acf.tar.gz" 2>/dev/null; then
+  if [ -n "$FALLBACK_URL" ] && fetch "$FALLBACK_URL" "$TMP/acf.tar.gz" 2>/dev/null; then
+    step "Tag $REF not found; using branch $REF."
+  else
+    fail "Download failed: $URL"
+  fi
+fi
 tar -xzf "$TMP/acf.tar.gz" -C "$TMP" || fail "Could not unpack the archive."
 SRC=$(find "$TMP" -mindepth 1 -maxdepth 1 -type d | head -n 1)
 [ -n "$SRC" ] && [ -d "$SRC/acf" ] || fail "The archive does not contain acf/. Check --ref."
@@ -237,8 +249,20 @@ wire_pointer() {
   fi
 }
 wire_pointer "$DIR/CLAUDE.md"
+wire_pointer "$DIR/GEMINI.md"
 wire_pointer "$DIR/.github/copilot-instructions.md"
 wire_pointer "$DIR/.windsurfrules"
+wire_pointer "$DIR/.cursorrules"
+
+if [ -d "$DIR/.cursor" ] && [ ! -f "$DIR/.cursor/rules/acf.mdc" ]; then
+  if [ "$DRY_RUN" -eq 1 ]; then
+    step "[dry run] create $DIR/.cursor/rules/acf.mdc"
+  else
+    mkdir -p "$DIR/.cursor/rules"
+    printf '%s\n' '---' 'description: Agentic Coding Framework (ACF) rules' 'alwaysApply: true' '---' '' 'Read and obey `AGENTS.md` (and `acf/AGENTS.md`) before any other action.' > "$DIR/.cursor/rules/acf.mdc"
+    step "Created .cursor/rules/acf.mdc -> AGENTS.md."
+  fi
+fi
 
 # 5. Detect v0.1.0 layout and suggest migration.
 V1_DETECTED=0
