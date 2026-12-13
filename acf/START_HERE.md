@@ -1,61 +1,57 @@
 # Start here
 
-Short reference for daily work. Open chapters in `acf/guide/` only when you need the details.
+Short reference for daily work. Open chapters in `acf/guide/` only when you need more detail.
 
-## 1. Pick your profile
-
-Not every project needs every ACF artifact on day one.
+## 1. Pick a profile
 
 | Profile | Start with | Skip until later |
 | --- | --- | --- |
-| **Greenfield** (new project) | `ACF_CHARTER.md`, `CODING_STANDARDS.md`, first `kb/language/` note, `build-from-spec`, `blind-review` | `evaluation-set/`, `retrospectives/`, multi-repo manifest, heavy ADRs |
-| **Brownfield** (existing codebase) | `ACF_CHARTER.md`, run `acf/skills/bootstrap.md` on **one** active area, draft its C2 view + language, then `build-from-spec` + `blind-review` | Documenting the whole legacy repo up front — adopt one bounded context at a time |
+| Greenfield (new repo) | `ACF_CHARTER.md`, `CODING_STANDARDS.md`, first `kb/language/` file, `build-from-spec`, `blind-review` | `evaluation-set/`, `retrospectives/`, multi-repo manifest |
+| Brownfield (existing repo) | `ACF_CHARTER.md`, run `acf/skills/bootstrap.md` on one active area, draft its C2 view and language, then `build-from-spec` and `blind-review` | Documenting the entire repo up front; adopt one bounded context at a time |
 
-## 2. What do you want to do right now?
+## 2. Common tasks
 
-| Goal | Tell your agent |
+| Task | Prompt or command |
 | --- | --- |
-| Set up ACF on an existing repo | *"Run `acf/skills/bootstrap.md` on `<folder or service>`."* |
+| Set up ACF on an existing repo | "Run `acf/skills/bootstrap.md` on `<folder or service>`." |
 | Ingest docs or transcripts into the KB | Drop files into `acf-project/kb/raw/` and run `acf/skills/kb-ingest.md`. |
-| Clarify a fuzzy business term or rule | *"Run `acf/skills/probe.md` on `<term>`."* |
-| Record an architecture decision | *"Run `acf/skills/decision-record.md` for `<decision>`."* |
-| Draw or update C1/C2 diagrams | *"Run `acf/skills/architecture-view.md`."* |
-| Implement a small bugfix / tweak (< 100 LOC) | Write a 3-line **Micro-ticket** (`Goal` / `Done when` / `Out of scope` from `acf/templates/build-ticket.md`) and run `acf/skills/build-from-spec.md`. |
-| Implement a ready ticket | *"Implement `<ticket>` using `acf/skills/build-from-spec.md`."* |
-| Implement a UI / frontend ticket | *"Implement `<ticket>` using `acf/skills/frontend-build.md`."* |
-| Review a PR independently | In a **fresh session** with a different model: *"Run `acf/skills/blind-review.md` on PR `#123`."* |
-| Test a new model before switching | *"Run `acf/skills/model-eval.md` comparing `<candidate>` vs `<current>`."* |
-| Coordinate parallel agents / big team | *"Follow `acf/skills/parallel-work.md` for this blueprint."* |
+| Clarify a business term or rule | "Run `acf/skills/probe.md` on `<term>`." |
+| Record an architecture decision | "Run `acf/skills/decision-record.md` for `<decision>`." |
+| Draw or update C1/C2 diagrams | "Run `acf/skills/architecture-view.md`." |
+| Implement a small fix (< 100 lines) | Write a 3-line micro-ticket (`acf/templates/build-ticket.md`) and run `acf/skills/build-from-spec.md`. |
+| Implement a standard ticket | "Implement `<ticket>` using `acf/skills/build-from-spec.md`." |
+| Implement a UI ticket | "Implement `<ticket>` using `acf/skills/frontend-build.md`." |
+| Review a pull request | In a fresh session with a different model: "Run `acf/skills/blind-review.md` on PR `#123`." |
+| Test a new model before switching | "Run `acf/skills/model-eval.md` comparing `<candidate>` vs `<current>`." |
+| Coordinate parallel work | "Follow `acf/skills/parallel-work.md` for this blueprint." |
 
-## 3. How the loop works
+## 3. Daily loop
 
-```
-Define (probe / ADR / C2) → Blueprint (small ready tickets) → Build (within budget) → Blind review → Auto-sync KB & metrics
-```
+Define (probe, ADR, C2) -> Blueprint (small ready tickets) -> Build -> Blind review -> Sync KB and metrics.
 
-- **Proactive maintenance:** You do not have to remind the agent to update `acf-project/`. After every session, `acf/skills/session-sync.md` checks if terms, ADRs, C1/C2 views, or metrics changed and drafts updates or triggers `probe`.
-- **Permission-gated edits:** Agents ask before changing `acf/`, `AGENTS.md`, `ACF_CHARTER.md`, CI config, or lock files. Once you approve, they proceed.
-- **Per-ticket budget:** Every ticket has a token/cost limit (or falls back to `ACF_CHARTER.md`). Agents warn at 75% and stop at 100%.
+- After each session, `acf/skills/session-sync.md` checks whether terms, ADRs, C1/C2 views, `kb/raw/`, or metrics need updates.
+- Agents ask before editing `acf/`, `AGENTS.md`, `ACF_CHARTER.md`, CI config, or lock files.
+- When a metered runner is used, agents warn at 75% of the ticket budget and stop at 100%.
 
-## 4. Automation (optional — add when ready)
+## 4. Automation (optional)
 
-- **CI pipelines:** Copy workflows from `acf/pipelines/github-actions/` into `.github/workflows/`.
-- **Webhooks & local pipeline:** See `acf/pipelines/README.md` (with `--full`) or run `sh acf/scripts/local-pipeline.sh` locally with zero CI.
-- **Knowledge base index:** Run `sh acf/scripts/kb-index.sh` to refresh `acf-project/kb/INDEX.md` and check `[[wikilinks]]`.
-- **Metrics:** Collected automatically from merged PRs via `acf-metrics.yml` / `acf/scripts/collect-metrics.sh`.
+- Local pipeline (no CI): `sh acf/scripts/local-pipeline.sh --install-hook`
+- CI pipelines and webhooks (installed with `--full`): see `acf/pipelines/README.md`.
+- Knowledge base index: `sh acf/scripts/kb-index.sh`
+- Metrics: collected from merged pull requests by `acf-metrics.yml`, or offline via `acf/scripts/collect-metrics.sh --local`.
 
-## 5. When to read the guide
+## 5. Guide chapters
 
-| When you need… | Read |
+| Topic | Chapter |
 | --- | --- |
-| Definitions of ACF terms | [00-key-terms.md](guide/00-key-terms.md) |
-| Deeper setup & tool wiring | [01-set-up.md](guide/01-set-up.md) |
+| Key terms | [00-key-terms.md](guide/00-key-terms.md) |
+| Set up | [01-set-up.md](guide/01-set-up.md) |
 | Ubiquitous language, ADRs, C4 | [02-shared-meaning.md](guide/02-shared-meaning.md) |
-| Slicing big work into tickets | [03-blueprints.md](guide/03-blueprints.md) |
-| Blind review & mutation testing | [04-verification.md](guide/04-verification.md) |
-| Deep modules & seams | [05-code-shape.md](guide/05-code-shape.md) |
-| Turning mistakes into guardrails | [06-learning-loops.md](guide/06-learning-loops.md) |
+| Blueprints and tickets | [03-blueprints.md](guide/03-blueprints.md) |
+| Blind review and mutation testing | [04-verification.md](guide/04-verification.md) |
+| Deep modules and seams | [05-code-shape.md](guide/05-code-shape.md) |
+| Learning loops | [06-learning-loops.md](guide/06-learning-loops.md) |
 | Pipelines, threat model, metrics | [07-pipeline.md](guide/07-pipeline.md) |
-| Big teams, merge conflicts, multi-repo | [09-scale-and-teams.md](guide/09-scale-and-teams.md) |
+| Teams, multi-repo, frontend, models | [09-scale-and-teams.md](guide/09-scale-and-teams.md) |
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

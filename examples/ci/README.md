@@ -1,9 +1,9 @@
-# CI & boundary enforcement examples
+# CI and boundary enforcement examples
 
-Copy-paste these into your project to enforce ACF guardrails mechanically (not just in Markdown).
+Copy these into your project to enforce ACF guardrails with tools instead of prose alone.
 
 ## 1. C2 infrastructure drift check (`check-c2-drift.sh`)
-Checks `docker-compose*.yml` services and Terraform (`*.tf`) databases/queues/services against `acf-project/kb/architecture/c2-*.md`:
+Checks `docker-compose*.yml` services and Terraform (`*.tf`) databases, queues, and services against `acf-project/kb/architecture/c2-*.md`:
 
 ```sh
 cp examples/ci/check-c2-drift.sh scripts/check-c2-drift.sh
@@ -15,7 +15,7 @@ Add it to `.github/workflows/acf-pr-checks.yml` or `acf-project/local-checks.sh`
 ## 2. Permission-gated paths (`CODEOWNERS`)
 Copy [CODEOWNERS](CODEOWNERS) to `.github/CODEOWNERS` and replace `@org/acf-owners`.
 
-## 3. Code-level boundary linters (pick your stack)
+## 3. Code boundary linters
 
 ### TypeScript / JavaScript (`dependency-cruiser`)
 ```json
@@ -42,6 +42,6 @@ forbidden_modules = app.db
 ```
 
 ### Go
-Place private module internals under `internal/<bounded-context>/` — the Go compiler enforces container boundaries automatically.
+Put private module internals under `internal/<bounded-context>/`. The Go compiler enforces container boundaries automatically.
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

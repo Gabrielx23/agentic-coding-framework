@@ -1,12 +1,12 @@
 # Build ticket templates
 
-## Micro-ticket (fast track)
-Use this 3-line format for small, single-container tasks (< 100 LOC, no DB schema, public API, or auth changes). Inherits `ACF_CHARTER.md` defaults and the context's `acf-project/kb/` guardrails automatically.
+## Micro-ticket
+Use this 3-line format for small, single-container tasks (under 100 lines, no database schema, public API, or auth changes). It inherits `ACF_CHARTER.md` defaults and `acf-project/kb/` guardrails.
 
 ```markdown
-- **Goal:** [One sentence]
-- **Done when:** [Observable check / test that proves it works]
-- **Out of scope:** [What not to touch]
+- Goal: [One sentence]
+- Done when: [Observable check or test]
+- Out of scope: [What not to touch]
 ```
 
 ---
@@ -23,12 +23,12 @@ Use this 3-line format for small, single-container tasks (< 100 LOC, no DB schem
 
 ### Guardrails
 - Decision records: `[[ADR-001-...]]`
-- Domain terms: …
-- Containers (C2): `[[c2-<system>]]` → …
+- Domain terms: ...
+- Containers (C2): `[[c2-<system>]]`
 
-### Budget (optional — metered runners/CI)
+### Budget (optional, for metered runners or CI)
 - Max tokens: [e.g. 150000 or unmetered]
-- Max cost (USD): [e.g. 3.00 or unmetered] (warn at 75%, hard stop at 100%)
+- Max cost (USD): [e.g. 3.00 or unmetered] (warn at 75%, stop at 100%)
 
 ### Goal
 One or two sentences.
@@ -40,13 +40,13 @@ One or two sentences.
 - [ ] `session-sync` checked KB and metrics
 
 ### Constraints
-- …
+- ...
 
 ### Out of scope
-- …
+- ...
 
 ### Test plan
-The tests that must exist or that you must add. (For UI tickets: include a11y, responsive states, and visual/component checks.)
+Tests that must exist or be added. For UI tickets, include accessibility, responsive states, and visual checks.
 
 ### Owner
 [Name of the person who approved the ticket]

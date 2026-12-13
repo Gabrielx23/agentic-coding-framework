@@ -1,52 +1,49 @@
-# Part 9 – Scale, teams, multi-repo, frontend, and model transitions
+# Part 9 – Teams, multi-repo, frontend, and model transitions
 
-This chapter covers the practices teams need once ACF moves beyond one developer and one service.
+Practices for teams running ACF across multiple developers, repositories, or model upgrades.
 
 ---
 
-## 1. Big teams and merge conflicts
+## 1. Large teams and merge conflicts
 
 When many engineers and agents edit the same repository, merge conflicts slow down delivery. Prevent them structurally rather than resolving them at merge time:
 
-1. **Declare a Write scope per ticket.** Every ticket in a Blueprint names the exact directories/containers it may edit. Two active tickets must not overlap on the same files (especially shared barrel files, routers, or schema files).
-2. **Land contracts first.** If three parallel tickets need a shared API type or event schema, merge the 30-line contract PR first, then run the three implementation tickets in parallel.
-3. **Keep ACF files conflict-free.**
-   - Never hand-edit `acf-project/metrics.md` inside feature PRs; put `<!-- acf-metrics -->` in the PR body and let `acf-metrics.yml` update `metrics.md` on `main`.
-   - Use one file per ADR (`ADR-XXX-slug.md`) and per bounded context (`kb/language/<context>.md`).
-   - Run `kb-index.sh` in CI or a merge queue if multiple PRs touch `kb/` simultaneously.
-4. **Use a merge queue and short-lived branches.** Keep PRs small and merge daily.
-5. **Follow the conflict protocol (`acf/skills/parallel-work.md`).** An agent must never silently discard another PR's tests or guardrails during a rebase.
+1. Declare a write scope per ticket. Every ticket in a Blueprint names the directories or containers it may change. Two active tickets should not overlap on the same files (especially barrel files, routers, or shared schemas).
+2. Land contracts first. If several tickets share a new API type or event schema, merge the small contract PR first, then run the implementation tickets in parallel.
+3. Keep shared ACF files conflict-free. Do not hand-edit `acf-project/metrics.md` in feature PRs; put `<!-- acf-metrics -->` in the PR body and let `acf-metrics.yml` update `metrics.md` on `main`. Keep one file per ADR (`ADR-XXX-slug.md`) and per bounded context (`kb/language/<context>.md`).
+4. Use a merge queue and short-lived branches. Keep PRs small and merge daily.
+5. Follow `acf/skills/parallel-work.md` during conflicts. An agent must never drop another PR's tests or guardrails during a rebase.
 
 ---
 
 ## 2. Multi-repo projects
 
-When a product spans multiple repositories (for example, `api`, `worker`, `web-app`, `mobile`):
+When a product spans several repositories (for example `api`, `worker`, `web-app`, `mobile`):
 
-1. **Shared knowledge base.** Keep one central KB repository (mounted as a git submodule at `acf-project/kb/` or synced via CI) so every repo shares the same ubiquitous language, C1 system diagram, and cross-service ADRs.
-2. **Repo manifest.** Maintain `acf-project/repos.md` (from `acf/templates/repos.md`) mapping each repo to its bounded contexts, C2 view, and owners.
-3. **Cross-repo links.** Use `[[repo:note]]` syntax (for example `[[billing-api:ADR-001-status-field]]`). `kb-index.sh` recognizes and permits cross-repo links.
-4. **One ticket = one repo.** Never ask one agent session to make uncoordinated edits across 4 repos. Use a Blueprint that sequences producer PRs (API/events) before consumer PRs.
+1. Shared knowledge base: keep one central KB repository (mounted as a git submodule at `acf-project/kb/` or synced via CI) so every repo shares the same ubiquitous language, C1 diagram, and cross-service ADRs.
+2. Repo manifest: maintain `acf-project/repos.md` (from `acf/templates/repos.md`) mapping each repo to its bounded contexts, C2 view, and owners.
+3. Cross-repo links: use `[[repo:note]]` syntax (for example `[[billing-api:ADR-001-status-field]]`). `kb-index.sh` allows cross-repo links during single-repo checks.
+4. One ticket, one repo: do not run uncoordinated edits across several repos in one session. Use a Blueprint that sequences producer PRs (APIs, events) before consumer PRs.
 
 ---
 
 ## 3. Frontend work
 
-Frontend code fails differently from backend code: subtle visual regressions, inaccessible markup, duplicated styles, and state leaks.
+Frontend bugs often show up as visual regressions, broken keyboard access, duplicated styles, or leaked state.
 
-- Load `acf/rules/frontend.md` and use `acf/skills/frontend-build.md`.
-- Keep domain rules out of UI components; reuse design tokens and shared primitives.
-- Require explicit loading, empty, error, and responsive states in every UI ticket's Definition of Done.
-- Include keyboard/a11y checks and visual/Storybook/Playwright verification in the PR's **How to verify** section.
+- Read `acf/rules/frontend.md` and use `acf/skills/frontend-build.md`.
+- Keep domain rules out of UI components. Reuse existing design tokens and shared primitives.
+- List loading, empty, error, and responsive states in the ticket's Definition of Done.
+- Include keyboard/a11y checks and desktop/mobile verification steps in the pull request.
 
 ---
 
-## 4. Controlled model transitions
+## 4. Model transitions
 
-Never swap a Build or Blind-review model silently across the team. Follow the 3-stage rollout in `acf/skills/model-eval.md` and `acf/templates/model-transition.md`:
+Do not swap a Build or Blind-review model silently across the team. Follow `acf/skills/model-eval.md` and `acf/templates/model-transition.md`:
 
-1. **Offline eval:** Run `acf/scripts/eval-model.sh` comparing baseline vs candidate on `acf-project/evaluation-set/`.
-2. **Canary (5 tickets):** Keep autonomy at level 1 and blind review on a different model family. Track rework and cost in `metrics.md`.
-3. **Cutover with rollback trigger:** Update `ACF_CHARTER.md` with explicit permission, and roll back immediately if first-pass approval drops > 15%, a review escape occurs, or cost exceeds budget.
+1. Offline eval: run `acf/scripts/eval-model.sh` comparing baseline vs candidate on `acf-project/evaluation-set/`.
+2. Canary (5 tickets): keep autonomy at level 1 and blind review on a different model family. Track rework and cost in `metrics.md`.
+3. Cutover with rollback trigger: update `ACF_CHARTER.md` with permission, and roll back if first-pass approval drops more than 15%, a review escape occurs, or cost exceeds budget.
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

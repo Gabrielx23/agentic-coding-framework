@@ -2,32 +2,31 @@
 
 All notable changes to the Agentic Coding Framework are recorded here.
 
-## [0.2.0] – Unreleased
+## [0.2.0] – 2026-12-13
 
 ### Breaking
 
-- **OKF-style knowledge base:** Moved `acf-project/{ubiquitous-language,adr,architecture}` into `acf-project/kb/{language,decisions,architecture}` with Obsidian-compatible YAML frontmatter, `[[wikilinks]]`, and a generated `INDEX.md` Map of Content. Run `sh acf/scripts/migrate-v0.2.sh` to migrate v0.1.0 projects (see `acf/MIGRATING.md`).
-- **Permission-gated rules:** Replaced hard `Never change` blocks with `Ask before changing` (agent explains what and why, waits for explicit permission, then proceeds).
+- Knowledge base layout: moved `acf-project/{ubiquitous-language,adr,architecture}` into `acf-project/kb/{language,decisions,architecture}` with YAML frontmatter, `[[wikilinks]]`, and a generated `INDEX.md`. Run `sh acf/scripts/migrate-v0.2.sh` to migrate v0.1.0 projects (see `acf/MIGRATING.md`).
+- Permission-gated rules: replaced hard `Never change` blocks with `Ask before changing`.
 
 ### Added
 
-- **5-minute onboarding:** `acf/START_HERE.md`, streamlined `README.md`, and `acf/skills/bootstrap.md` for existing brownfield codebases.
-- **Greenfield vs brownfield & `--minimal` profiles:** Selectable in `install.sh` (`--profile greenfield|brownfield`, `--minimal` to omit `acf/guide/`) so projects only scaffold what they need.
-- **Interactive installer & auto-wiring:** `install.sh` now fills `acf-project/ACF_CHARTER.md` interactively and automatically wires existing `CLAUDE.md`, `.github/copilot-instructions.md`, and `.windsurfrules` to `AGENTS.md`.
-- **Slimmer `AGENTS.md` & separate coding rules:** Moved detailed coding rules to `acf/rules/coding.md` and project rules to `acf-project/CODING_STANDARDS.md`.
-- **Proactive session maintenance:** `acf/skills/session-sync.md` automatically checks during/after every session if language, ADRs, C1/C2 views, or metrics need updating and asks for approval or triggers `probe`.
-- **OKF knowledge base indexer & raw ingestion:** `acf/scripts/kb-index.sh` regenerates `acf-project/kb/INDEX.md`, validates `[[wikilinks]]`, lists `unconfirmed` / `Proposed` items and pending `kb/raw/` files; `acf/skills/kb-ingest.md` ingests raw docs/transcripts from `acf-project/kb/raw/` into structured KB notes with evidence.
-- **Automated metrics from PRs & CI:** Machine-readable `<!-- acf-metrics ... -->` block in PR descriptions + `acf/scripts/collect-metrics.sh` + `acf-metrics.yml`.
-- **Per-ticket cost tracking & budget limits:** Budget section in `build-ticket.md` and `ACF_CHARTER.md` (75% warning, 100% hard stop) + `collect-metrics.sh --check-budget`.
-- **Ready-to-use pipelines (CI, local-only & webhooks):** Drop-in GitHub Actions workflows (`acf-pr-checks.yml`, `acf-blind-review.yml`, `acf-metrics.yml`), standalone local-only pipeline (`acf/scripts/local-pipeline.sh` + `collect-metrics.sh --local`), and webhook dispatcher (`handle-webhook.sh`).
-- **Model evaluation, worktree benchmarks & production scorer:** `acf/skills/model-eval.md`, `acf/scripts/eval-model.sh` (isolated `git worktree` at `base_commit` + config-ref comparison), `eval-case.md`, `model-transition.md`, and LLM-as-a-judge rubric `acf/scorers/session-score.md`.
-- **Conditional semantic gates:** Skip Blueprint for small single-container changes; pause for human signoff before DB schema, public API, or auth rule changes.
-- **Big teams, multi-repo, and frontend:** `acf/guide/09-scale-and-teams.md`, `acf/skills/parallel-work.md`, `acf/templates/repos.md`, `acf/rules/frontend.md`, and `acf/skills/frontend-build.md`.
-- **Migration guide & script:** `acf/MIGRATING.md` and `acf/scripts/migrate-v0.2.sh`.
+- Short reference `acf/START_HERE.md`, brownfield `acf/skills/bootstrap.md`, and 3-line micro-ticket format in `acf/templates/build-ticket.md`.
+- Greenfield and brownfield profiles plus Core (default) vs `--full` install in `install.sh`.
+- Interactive `acf-project/ACF_CHARTER.md` setup and automatic pointer wiring for `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.windsurfrules`, `.cursorrules`, and `.cursor/rules/acf.mdc` in `install.sh`.
+- Separate coding rules (`acf/rules/coding.md`, `acf-project/CODING_STANDARDS.md`) with Deep modules, Locality of Behaviour, KISS, and YAGNI principles, reducing `AGENTS.md` + `acf/AGENTS.md` to 59 lines total.
+- Session upkeep skill `acf/skills/session-sync.md` to check `kb/raw/`, terms, ADRs, C1/C2 views, and metrics during or after each session.
+- Knowledge base indexer `acf/scripts/kb-index.sh` and raw ingestion inbox `acf-project/kb/raw/` + `acf/skills/kb-ingest.md`.
+- Automated PR metrics (`<!-- acf-metrics ... -->`), offline metrics (`collect-metrics.sh --local`), and optional per-ticket budgets (`collect-metrics.sh --check-budget`, `unmetered` for interactive sessions, `--strict` for metered CI).
+- GitHub Actions workflows (`acf-pr-checks.yml`, `acf-blind-review.yml`, `acf-metrics.yml`), local-only pipeline (`acf/scripts/local-pipeline.sh` with `--install-hook`), and webhook handler (`acf/pipelines/webhooks/handle-webhook.sh`).
+- Model evaluation and transition workflow (`acf/skills/model-eval.md`, `acf/scripts/eval-model.sh` with isolated `git worktree` at `base_commit`, `eval-case.md`, `model-transition.md`) and session scorer (`acf/scorers/session-score.md`).
+- Conditional gates in `ACF_CHARTER.md` and `acf/AGENTS.md`.
+- Large-team, multi-repo, and frontend guidance (`acf/guide/09-scale-and-teams.md`, `acf/skills/parallel-work.md`, `acf/templates/repos.md`, `acf/rules/frontend.md`, `acf/skills/frontend-build.md`).
+- Migration guide `acf/MIGRATING.md`, migration script `acf/scripts/migrate-v0.2.sh`, C2 drift check `examples/ci/check-c2-drift.sh`, boundary linter snippets `examples/ci/README.md`, and `examples/before-after-metrics.md`.
 
 ### Changed
 
-- Updated `build-from-spec.md`, `blind-review.md`, `pr-description.md`, `probe.md`, `decision-record.md`, `architecture-view.md`, and `examples/ci/CODEOWNERS` for v0.2.0 KB paths, budgets, session-sync, and permission-gated edits.
+- Updated `build-from-spec.md`, `blind-review.md`, `pr-description.md`, `probe.md`, `decision-record.md`, `architecture-view.md`, `examples/ci/CODEOWNERS`, `examples/billing-service/`, `examples/subscription-service/`, and `acf/guide/00`–`08` for the v0.2.0 layout and rules.
 
 ## [0.1.0] – 2026-11-02
 

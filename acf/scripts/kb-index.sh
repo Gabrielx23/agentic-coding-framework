@@ -71,7 +71,7 @@ list_section() {
         approver=$(extract_meta "$f" "approver")
         [ -n "$status" ] || status="unknown"
         [ -n "$approver" ] || approver="pending"
-        printf -- '- [[%s]] — status: `%s`, approver: `%s`\n' "$base" "$status" "$approver"
+        printf -- '- [[%s]] (status: `%s`, approver: `%s`)\n' "$base" "$status" "$approver"
         ;;
     esac
   done < "$TMP/notes.txt"
@@ -98,7 +98,7 @@ list_section() {
   printf '\n## Architecture (`architecture/`)\n'
   list_section "architecture"
 
-  printf '\n## Raw inbox (`raw/` — run `acf/skills/kb-ingest.md`)\n'
+  printf '\n## Raw inbox (`raw/`, run `acf/skills/kb-ingest.md`)\n'
   if [ -s "$TMP/raw.txt" ]; then
     while IFS= read -r rf; do
       [ -n "$rf" ] || continue

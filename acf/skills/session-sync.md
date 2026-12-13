@@ -1,8 +1,8 @@
 # Session sync skill
 
-Runs automatically during or at the end of a session whenever code, behaviour, or decisions change. Humans should not have to remind the agent to keep `acf-project/` current.
+Runs during or at the end of a session whenever code, behaviour, or decisions change so `acf-project/` stays current without manual reminders.
 
-**Inputs:** The session diff, conversation decisions, `acf-project/kb/`, and `acf-project/metrics.md`.
+Inputs: session diff, conversation decisions, `acf-project/kb/`, and `acf-project/metrics.md`.
 
 ## Instruction
 
@@ -16,8 +16,7 @@ At the end of every task (and mid-session if a new domain concept or architectur
 1. Ubiquitous language (acf-project/kb/language/):
    - Did a new domain term appear or an existing rule change?
    - If YES: draft the entry with evidence. If any field lacks evidence, mark it
-     unconfirmed and trigger the probe skill (ask one clarifying question at a time)
-     instead of guessing.
+     unconfirmed and run the probe skill (one question at a time) instead of guessing.
 
 2. Architecture views (acf-project/kb/architecture/):
    - Did containers, external systems, data stores, or key relations change?
@@ -28,18 +27,15 @@ At the end of every task (and mid-session if a new domain concept or architectur
    - If YES: draft an ADR with status Proposed and ask a person to accept it.
 
 4. Knowledge base index:
-   - If any file under acf-project/kb/ changed, run acf/scripts/kb-index.sh (if available)
-     or note the index update needed.
+   - If any file under acf-project/kb/ changed, run sh acf/scripts/kb-index.sh.
 
-5. Metrics (acf-project/metrics.md / PR metadata):
-   - When a task finishes, populate the <!-- acf-metrics ... --> block in the PR description
-     so CI updates acf-project/metrics.md automatically.
-   - If working without CI, ask permission to append the completed task row to
-     acf-project/metrics.md.
+5. Metrics (acf-project/metrics.md and PR metadata):
+   - When a task finishes, fill the <!-- acf-metrics ... --> block in the PR description
+     so CI updates acf-project/metrics.md on merge.
+   - When working without CI, ask permission to run acf/scripts/collect-metrics.sh --local.
 
-Do not wait for the human to ask. Decide what needs updating, prepare the draft,
-and ask for confirmation or trigger probe where meaning is unconfirmed.
-If nothing in the knowledge base changed, say so in one line and skip KB edits.
+Decide what needs updating, prepare the draft, and ask for confirmation or run probe
+where meaning is unconfirmed. If nothing in the KB changed, state that in one line.
 ```
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

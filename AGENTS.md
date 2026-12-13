@@ -10,22 +10,22 @@ Read [acf/AGENTS.md](acf/AGENTS.md) before any other action. Obey it.
 ## Permission-gated files
 
 ### Ask before changing
-Do not edit these without explicit permission. Explain **what** you want to change and **why**, wait for approval, and proceed once granted (record the approver in the PR):
+Do not edit these without explicit permission. State what you want to change and why, wait for approval, and record the approver in the pull request:
 
-- `acf/` (framework — normally replaced only on upgrade)
+- `acf/` (replaced on framework upgrade)
 - root `AGENTS.md`
 - `acf-project/ACF_CHARTER.md`
 - `acf-project/evaluation-set/`, `acf-project/blueprints/`, `acf-project/retrospectives/`
 - CI configuration, dependency manifests, lock files
 
-### Proactive draft (confirm before merge)
-Update these proactively during or after a session when needed (see `acf/skills/session-sync.md`). Trigger `probe` for unconfirmed domain terms; a named person confirms and merges:
+### Draft and confirm before merge
+Update these during or after a session when code or decisions change (see `acf/skills/session-sync.md`). Run `probe` for unconfirmed domain terms. A named person confirms and merges:
 
 - `acf-project/kb/` (ubiquitous language, ADRs, C1/C2 views)
-- `acf-project/metrics.md` (auto-updated by CI on PR merge, or with permission locally)
+- `acf-project/metrics.md` (updated by CI on pull request merge, or locally with permission)
 
 ## Project overrides
-- Coding rules: see `acf-project/CODING_STANDARDS.md` (loaded when writing code).
-- An override can add a rule or make a rule stricter, never weaken a non-negotiable rule.
+- Coding rules live in `acf-project/CODING_STANDARDS.md`.
+- An override can add a rule or make a rule stricter. It cannot weaken a non-negotiable rule.
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0): https://github.com/Gabrielx23/agentic-coding-framework -->
