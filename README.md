@@ -30,9 +30,9 @@ All work in the framework goes through the same five stages:
 
 The Learn stage is the source of long-term value. Each cycle makes the guardrails stronger. Thus, the next cycle needs less human attention.
 
-## 5-minute start
+## Quick start
 
-You do **not** need to read the full guide before starting. Read [`acf/START_HERE.md`](acf/START_HERE.md) for the one-page cheat sheet.
+See [`acf/START_HERE.md`](acf/START_HERE.md) for the short reference.
 
 ### 1. Install into your project
 
@@ -46,7 +46,7 @@ The installer:
 - Installs or upgrades `acf/` (framework files).
 - Creates missing parts of `acf-project/` (never overwrites your project files).
 - Walks you through filling `acf-project/ACF_CHARTER.md` (profile: **greenfield** or **brownfield**, models, per-ticket budget).
-- Auto-detects and wires `AGENTS.md` to existing tool files (`CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules`) so it works out of the box.
+- Detects existing tool files (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.windsurfrules`, `.cursorrules`, `.cursor/`) and points them to `AGENTS.md`.
 
 Options: `--ref v0.2.0` (pin a version), `--profile greenfield|brownfield`, `--full` (also install `acf/guide/`, CI pipelines, webhooks, scorers, evals; default is lean Core), `--dir <path>`, `--dry-run`, `--yes`.
 
@@ -67,7 +67,7 @@ sh install.sh
 
 ## Contents
 
-- **[Start here (5-minute cheat sheet)](acf/START_HERE.md)** — start here first
+- [Start here](acf/START_HERE.md): quick reference and task table
 - [Migration guide (v0.1.0 → v0.2.0)](acf/MIGRATING.md)
 - [Part 0 – Key terms](acf/guide/00-key-terms.md): every term with a definition and an example
 - [Part 1 – Set up](acf/guide/01-set-up.md): the agent environment and the guardrail files

@@ -292,7 +292,7 @@ if [ "$V1_DETECTED" -eq 1 ]; then
   say "  * v0.1.0 layout detected! Run: sh acf/scripts/migrate-v0.2.sh --dry-run"
   say "    See acf/MIGRATING.md for full upgrade steps."
 fi
-say "  1. Read the 5-minute cheat sheet: acf/START_HERE.md"
+say "  1. Open acf/START_HERE.md"
 if [ "$PROFILE" = "brownfield" ]; then
   say "  2. Ask your agent: \"Run acf/skills/bootstrap.md on <active module>.\""
 else

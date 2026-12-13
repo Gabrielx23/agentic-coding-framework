@@ -6,7 +6,7 @@ This chapter covers the practices teams need once ACF moves beyond one developer
 
 ## 1. Big teams and merge conflicts
 
-When 10 engineers and 10 agents work on the same repo, merge conflicts become the #1 throughput killer. Prevent them structurally rather than fighting them at merge time:
+When many engineers and agents edit the same repository, merge conflicts slow down delivery. Prevent them structurally rather than resolving them at merge time:
 
 1. **Declare a Write scope per ticket.** Every ticket in a Blueprint names the exact directories/containers it may edit. Two active tickets must not overlap on the same files (especially shared barrel files, routers, or schema files).
 2. **Land contracts first.** If three parallel tickets need a shared API type or event schema, merge the 30-line contract PR first, then run the three implementation tickets in parallel.

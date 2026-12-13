@@ -8,7 +8,7 @@ Quickly initializes ACF on an existing (brownfield) repository without trying to
 
 ```text
 You are bootstrapping ACF on an existing repository.
-Goal: make ACF immediately useful on one active area without boiling the ocean.
+Goal: initialize ACF for one active area of the codebase first.
 
 1. Detect project basics (with evidence from files):
    - Language, framework, package manager, test/lint/build commands.

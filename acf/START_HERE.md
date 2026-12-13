@@ -1,6 +1,6 @@
-# Start here (5-minute guide)
+# Start here
 
-You do **not** need to read the whole `acf/guide/` before starting. Use this page to get moving in 5 minutes; read individual guide chapters only when you hit that problem.
+Short reference for daily work. Open chapters in `acf/guide/` only when you need the details.
 
 ## 1. Pick your profile
 
