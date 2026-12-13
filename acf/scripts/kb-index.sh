@@ -27,8 +27,14 @@ TODAY=$(date -u +%Y-%m-%d)
 TMP=$(mktemp -d 2>/dev/null || mktemp -d -t acf-kb)
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
-# Collect all markdown notes (excluding INDEX.md).
-find "$KB_DIR" -type f -name '*.md' ! -name 'INDEX.md' | sort > "$TMP/notes.txt"
+# Collect structured markdown notes (excluding INDEX.md and raw/ inbox).
+find "$KB_DIR" -type f -name '*.md' ! -name 'INDEX.md' ! -path "$KB_DIR/raw/*" | sort > "$TMP/notes.txt"
+
+# Collect un-ingested raw source files (excluding .gitkeep and raw/processed/*).
+: > "$TMP/raw.txt"
+if [ -d "$KB_DIR/raw" ]; then
+  find "$KB_DIR/raw" -maxdepth 1 -type f ! -name '.gitkeep' | sort > "$TMP/raw.txt"
+fi
 
 # Build basename lookup for [[wikilink]] verification.
 : > "$TMP/names.txt"
@@ -91,6 +97,16 @@ list_section() {
   list_section "decisions"
   printf '\n## Architecture (`architecture/`)\n'
   list_section "architecture"
+
+  printf '\n## Raw inbox (`raw/` — run `acf/skills/kb-ingest.md`)\n'
+  if [ -s "$TMP/raw.txt" ]; then
+    while IFS= read -r rf; do
+      [ -n "$rf" ] || continue
+      printf -- '- `%s` (pending ingest)\n' "$(basename "$rf")"
+    done < "$TMP/raw.txt"
+  else
+    printf -- '- *(none)*\n'
+  fi
 
   printf '\n## Needs human confirmation (`unconfirmed` / `Proposed`)\n'
   pending=0

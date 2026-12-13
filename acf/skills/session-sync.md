@@ -9,6 +9,10 @@ Runs automatically during or at the end of a session whenever code, behaviour, o
 ```text
 At the end of every task (and mid-session if a new domain concept or architectural change appears), check whether the project knowledge base or metrics need an update:
 
+0. Raw inbox (acf-project/kb/raw/):
+   - Are there un-ingested files in acf-project/kb/raw/ (docs, specs, transcripts)?
+   - If YES: run acf/skills/kb-ingest.md to extract terms, ADRs, and C1/C2 updates.
+
 1. Ubiquitous language (acf-project/kb/language/):
    - Did a new domain term appear or an existing rule change?
    - If YES: draft the entry with evidence. If any field lacks evidence, mark it

@@ -16,6 +16,7 @@ Not every project needs every ACF artifact on day one.
 | Goal | Tell your agent |
 | --- | --- |
 | Set up ACF on an existing repo | *"Run `acf/skills/bootstrap.md` on `<folder or service>`."* |
+| Ingest docs or transcripts into the KB | Drop files into `acf-project/kb/raw/` and run `acf/skills/kb-ingest.md`. |
 | Clarify a fuzzy business term or rule | *"Run `acf/skills/probe.md` on `<term>`."* |
 | Record an architecture decision | *"Run `acf/skills/decision-record.md` for `<decision>`."* |
 | Draw or update C1/C2 diagrams | *"Run `acf/skills/architecture-view.md`."* |
