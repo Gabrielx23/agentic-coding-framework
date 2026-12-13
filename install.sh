@@ -298,7 +298,12 @@ if [ "$PROFILE" = "brownfield" ]; then
 else
   say "  2. Ask your agent: \"Run acf/skills/probe.md on <first domain term>.\""
 fi
-say "  3. Optional CI pipelines: cp acf/pipelines/github-actions/acf-*.yml .github/workflows/"
+if [ "$FULL" -eq 1 ]; then
+  say "  3. Optional CI pipelines: cp acf/pipelines/github-actions/acf-*.yml .github/workflows/"
+else
+  say "  3. Local pipeline (no CI needed): sh acf/scripts/local-pipeline.sh --install-hook"
+  say "     (Re-run with --full to also install acf/guide/, CI pipelines, webhooks, scorers, and evals.)"
+fi
 say "  4. Protect permission-gated paths with CODEOWNERS:"
 say "     https://github.com/$REPO/blob/main/examples/ci/CODEOWNERS"
 say ""

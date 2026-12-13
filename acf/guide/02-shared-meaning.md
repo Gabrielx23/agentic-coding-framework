@@ -24,7 +24,7 @@ An agent can draft what the code suggests. It cannot know what the business mean
    - Which rules and states apply to it?
    - What is the evidence (file path, ticket, document, or `person: <name>`)?
 4. Mark every item without evidence `unconfirmed` and ask a person.
-5. The agent opens a pull request with `acf-project/ubiquitous-language/<context>.md`. The draft must go through blind review.
+5. The agent opens a pull request with `acf-project/kb/language/<context>.md`. The draft must go through blind review.
 6. A named domain expert confirms meaning, records Approver in the file, and merges.
 
 Entry template:
@@ -169,7 +169,7 @@ All status changes go through the transition function.
 Remove the code that calculates the status.
 ```
 
-The agent puts each proposed record in `acf-project/adr/` in a pull request. A named person confirms the decision and sets Status to `Accepted` on merge. Each ticket lists the records that apply to it (Chapter 6). When a decision changes, the agent writes a new record and supersedes the old one.
+The agent puts each proposed record in `acf-project/kb/decisions/` in a pull request. A named person confirms the decision and sets Status to `Accepted` on merge. Each ticket lists the records that apply to it (Chapter 6). When a decision changes, the agent writes a new record and supersedes the old one.
 
 ### Exercise: test a decision record
 
@@ -191,7 +191,7 @@ Decision records explain why the system has its shape. Architecture views show t
 
 Rules for architecture views:
 
-- Keep each view as text (Mermaid or Structurizr DSL) in `acf-project/architecture/`. Text views have versions and diffs, like code.
+- Keep each view as text (Mermaid or Structurizr DSL) in `acf-project/kb/architecture/`. Text views have versions and diffs, like code.
 - Use a maximum of 20 elements in one view. Divide a larger view.
 - Write each relation as a verb phrase with its technology, for example "Sends orders [HTTPS]".
 - Each build ticket lists the containers that the change touches. The agent receives the C2 view.
@@ -234,7 +234,7 @@ You write C4 architecture views: one C1 view and one C2 view.
 Inputs: the repository, the deployment files, the decision records,
 the language files, the existing views (if any), and any initial input from a person.
 If a person gave initial input, treat it as a draft. Improve it. Do not ignore it.
-Write each view as C4 Mermaid text under acf-project/architecture/.
+Write each view as C4 Mermaid text under acf-project/kb/architecture/.
 For each element and relation, give the evidence: a file path, a ticket, a document,
 a decision record, or person: <name>.
 If you have no evidence, mark the element unconfirmed and ask a question.

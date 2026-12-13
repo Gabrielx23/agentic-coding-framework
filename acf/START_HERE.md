@@ -40,7 +40,7 @@ Define (probe / ADR / C2) → Blueprint (small ready tickets) → Build (within 
 ## 4. Automation (optional — add when ready)
 
 - **CI pipelines:** Copy workflows from `acf/pipelines/github-actions/` into `.github/workflows/`.
-- **Webhooks:** See `acf/pipelines/webhooks/README.md` to trigger builds, blind reviews, and `/acf probe` from GitHub events.
+- **Webhooks & local pipeline:** See `acf/pipelines/README.md` (with `--full`) or run `sh acf/scripts/local-pipeline.sh` locally with zero CI.
 - **Knowledge base index:** Run `sh acf/scripts/kb-index.sh` to refresh `acf-project/kb/INDEX.md` and check `[[wikilinks]]`.
 - **Metrics:** Collected automatically from merged PRs via `acf-metrics.yml` / `acf/scripts/collect-metrics.sh`.
 

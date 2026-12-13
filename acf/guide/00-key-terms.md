@@ -18,7 +18,7 @@ The exact words that people, agents, tickets, and code use for business concepts
 
 One language file for each bounded context. The same word can have different meanings in different parts of a business. Separate files keep the meanings separate.
 
-**Example:** In billing, "Account" is the payer of an Invoice. In onboarding, "Account" is a user login. The files `acf-project/ubiquitous-language/billing.md` and `acf-project/ubiquitous-language/onboarding.md` define each meaning. Each ticket names one file.
+**Example:** In billing, "Account" is the payer of an Invoice. In onboarding, "Account" is a user login. The files `acf-project/kb/language/billing.md` and `acf-project/kb/language/onboarding.md` define each meaning. Each ticket names one file.
 
 **Details:** Chapters 2 and 3.
 
@@ -50,7 +50,7 @@ An agent drafts a decision record when a decision is not obvious to a new develo
 
 When a decision changes, write a new record and mark the old record as superseded. Do not edit or delete the old record. The history then shows why the system changed.
 
-**Example:** ADR-002 adds the status "refunded". ADR-001 gets the status "Superseded by ADR-002". Both records stay in `acf-project/adr/`.
+**Example:** ADR-002 adds the status "refunded". ADR-001 gets the status "Superseded by ADR-002". Both records stay in `acf-project/kb/decisions/`.
 
 **Details:** Chapter 2 and Case study 1.
 
@@ -369,7 +369,7 @@ The list of attacks that are specific to agents, with a guardrail for each attac
 
 ### Guardrail files
 
-Define artifacts (`acf-project/ubiquitous-language/`, `acf-project/adr/`, `acf-project/architecture/`): agents draft them in pull requests with evidence. Items without evidence stay `unconfirmed`. Drafts go through blind review. A named person must confirm meaning and decisions, then merge.
+Define artifacts (`acf-project/kb/language/`, `acf-project/kb/decisions/`, `acf-project/kb/architecture/`): agents draft them in pull requests with evidence. Items without evidence stay `unconfirmed`. Drafts go through blind review. A named person must confirm meaning and decisions, then merge.
 
 Hard-protected files: all of `acf/`, root AGENTS.md, `acf-project/ACF_CHARTER.md`, `acf-project/metrics.md`, the CI configuration, dependency manifests, and the lock files. An agent must not change them without an explicit ticket and human approval.
 
@@ -431,7 +431,7 @@ The instruction that makes an agent a precise interviewer for one definition or 
 
 ### Decision-record skill
 
-The instruction that drafts one Architecture Decision Record and opens a pull request under `acf-project/adr/`.
+The instruction that drafts one Architecture Decision Record and opens a pull request under `acf-project/kb/decisions/`.
 
 **Example:** After a probe on refund status, the skill writes ADR-002 and updates the C2 view in the same pull request. A person merges.
 
@@ -471,7 +471,7 @@ The instruction that changes a ready ticket into an implementation for review. I
 
 ### Architecture view skill
 
-The instruction that drafts or updates the C1 and C2 views of the system from the code, the decision records, and optional human seed notes. It gives evidence for each element, marks the rest as unconfirmed, and opens a pull request under `acf-project/architecture/`.
+The instruction that drafts or updates the C1 and C2 views of the system from the code, the decision records, and optional human seed notes. It gives evidence for each element, marks the rest as unconfirmed, and opens a pull request under `acf-project/kb/architecture/`.
 
 **Example:** On a legacy service, the skill finds two deployable units and one payment-provider client. It cannot find who reads the reports, so it asks. A person answers in review and merges.
 
