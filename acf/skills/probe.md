@@ -4,7 +4,7 @@ Turns an agent into a precise interviewer. Use it to remove ambiguity from one d
 
 Drafting from code is a first step only. The main mode is the interview: one question at a time about every unconfirmed item. A person must confirm meaning. Correction of typos alone is not enough.
 
-**Inputs:** A term or a decision, the current language file, and any optional initial input from a person.
+**Inputs:** A term or a decision, the current language file under `acf-project/kb/language/`, and any optional initial input from a person.
 
 ## Instruction
 
@@ -19,9 +19,11 @@ After each answer, show the updated definition.
 Each field must show evidence: a file path, a ticket, a document, or person: <name>.
 Mark every item without evidence unconfirmed and ask a person.
 Stop when a new question does not change the definition.
-Then write the final text into acf-project/ubiquitous-language/<context>.md
-(or prepare a decision record with the decision-record skill).
-Record Approver: pending until a named domain expert accepts the file.
+Write the final text into acf-project/kb/language/<context>.md using acf/templates/language-entry.md
+(YAML frontmatter + [[wikilinks]] to related ADRs and C2 views), or prepare an ADR with
+the decision-record skill.
+Record approver: pending until a named domain expert accepts the file.
+Run acf/scripts/kb-index.sh if available.
 Open a pull request. The draft must go through blind review like code.
 A named domain expert must confirm meaning and approve. Then merge.
 ```

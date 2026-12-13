@@ -30,21 +30,11 @@ All work in the framework goes through the same five stages:
 
 The Learn stage is the source of long-term value. Each cycle makes the guardrails stronger. Thus, the next cycle needs less human attention.
 
-## Contents
+## 5-minute start
 
-- [Part 0 – Key terms](acf/guide/00-key-terms.md): every term with a definition and an example
-- [Part 1 – Set up](acf/guide/01-set-up.md): the agent environment and the guardrail files
-- [Part 2 – Shared meaning](acf/guide/02-shared-meaning.md): ubiquitous language, probe sessions, decision records, C1/C2 views
-- [Part 3 – Blueprints](acf/guide/03-blueprints.md): plan work that is larger than one session
-- [Part 4 – Verification](acf/guide/04-verification.md): automated checks, blind review, human approval
-- [Part 5 – Code shape](acf/guide/05-code-shape.md): code that agents can change safely
-- [Part 6 – Learning loops](acf/guide/06-learning-loops.md): make types of error impossible
-- [Part 7 – The pipeline](acf/guide/07-pipeline.md): minimum pipeline, threat model, metrics, autonomy levels
-- [Part 8 – Case studies](acf/guide/08-case-studies.md): a legacy billing service and a new subscription service
+You do **not** need to read the full guide before starting. Read [`acf/START_HERE.md`](acf/START_HERE.md) for the one-page cheat sheet.
 
-Filled samples: [examples/billing-service](examples/billing-service/), [examples/subscription-service](examples/subscription-service/).
-
-## Install
+### 1. Install into your project
 
 Run this in the root of your project:
 
@@ -52,9 +42,13 @@ Run this in the root of your project:
 curl -fsSL https://raw.githubusercontent.com/Gabrielx23/agentic-coding-framework/main/install.sh | sh
 ```
 
-The installer adds `acf/` (framework), creates the missing parts of `acf-project/` (never overwrites your files), and creates `AGENTS.md` if it does not exist. Run the same command again to upgrade.
+The installer:
+- Installs or upgrades `acf/` (framework files).
+- Creates missing parts of `acf-project/` (never overwrites your project files).
+- Walks you through filling `acf-project/ACF_CHARTER.md` (profile: **greenfield** or **brownfield**, models, per-ticket budget).
+- Auto-detects and wires `AGENTS.md` to existing tool files (`CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules`) so it works out of the box.
 
-Options: `--ref v0.1.0` (pin a version), `--dir <path>`, `--dry-run`, `--yes`.
+Options: `--ref v0.2.0` (pin a version), `--profile greenfield|brownfield`, `--minimal` (omit `acf/guide/`), `--dir <path>`, `--dry-run`, `--yes`.
 
 To read the script before you run it:
 
@@ -64,26 +58,29 @@ less install.sh
 sh install.sh
 ```
 
-## Quick start
+### 2. Start working immediately
 
-After Install, or after you copy the drop-in packages by hand:
+- **Brownfield (existing repo):** Tell your agent: *"Run `acf/skills/bootstrap.md` on `<active module>`."* It scans the code, fills `CODING_STANDARDS.md`, and drafts your first C1/C2 views and domain terms.
+- **Greenfield (new repo):** Tell your agent: *"Run `acf/skills/probe.md` on `<core domain term>`,"* then build your first ticket with `acf/skills/build-from-spec.md` (or `frontend-build.md` for UI).
+- **Automatic upkeep:** You don't have to remind the agent to maintain `acf-project/`. After every session, `acf/skills/session-sync.md` checks whether terms, ADRs, C1/C2 views, or metrics changed and drafts updates or triggers `probe`.
+- **Permission-gated edits:** Instead of hard blocks, agents ask before editing protected files (`acf/`, `AGENTS.md`, `ACF_CHARTER.md`, CI, lock files) and proceed once you approve.
 
-1. Copy the `acf/` directory into the project root, including [`acf/NOTICE.md`](acf/NOTICE.md).
-2. Copy the `acf-project/` directory into the project root (empty skeleton plus charter and metrics templates).
-3. Copy root [`AGENTS.md`](AGENTS.md) into the project root. Keep the pointer to `acf/AGENTS.md`. Edit only **Project overrides**.
-4. Fill [`acf-project/ACF_CHARTER.md`](acf-project/ACF_CHARTER.md) and [`acf-project/metrics.md`](acf-project/metrics.md).
-5. Ask an agent to draft the first ubiquitous language with the [probe skill](acf/skills/probe.md). Give initial input if you want to. Confirm meaning. Do not merge unconfirmed terms.
-6. Ask an agent to draft the first decision records with the [decision-record skill](acf/skills/decision-record.md). Status stays `Proposed` until a named person accepts.
-7. Ask an agent to draft the C1 and C2 views with the [architecture view skill](acf/skills/architecture-view.md). Confirm every unconfirmed element.
-8. Write your first ticket with the [build ticket template](acf/templates/build-ticket.md).
-9. Check the ticket against the [Definition of Ready](acf/templates/definition-of-ready.md).
-10. Run the minimum pipeline: ready ticket → build → automated checks → [blind review](acf/skills/blind-review.md) → human decision.
+## Contents
 
-**Agents draft language, decision records, and architecture views.** A person must confirm meaning and decisions, not only correct mistakes. Drafts are pull requests. They go through blind review like code.
+- **[Start here (5-minute cheat sheet)](acf/START_HERE.md)** — start here first
+- [Migration guide (v0.1.0 → v0.2.0)](acf/MIGRATING.md)
+- [Part 0 – Key terms](acf/guide/00-key-terms.md): every term with a definition and an example
+- [Part 1 – Set up](acf/guide/01-set-up.md): the agent environment and the guardrail files
+- [Part 2 – Shared meaning](acf/guide/02-shared-meaning.md): ubiquitous language, probe sessions, decision records, C1/C2 views
+- [Part 3 – Blueprints](acf/guide/03-blueprints.md): plan work that is larger than one session
+- [Part 4 – Verification](acf/guide/04-verification.md): automated checks, blind review, human approval
+- [Part 5 – Code shape](acf/guide/05-code-shape.md): code that agents can change safely
+- [Part 6 – Learning loops](acf/guide/06-learning-loops.md): make types of error impossible
+- [Part 7 – The pipeline](acf/guide/07-pipeline.md): minimum pipeline, threat model, metrics, autonomy levels
+- [Part 8 – Case studies](acf/guide/08-case-studies.md): a legacy billing service and a new subscription service
+- [Part 9 – Scale, teams, and multi-repo](acf/guide/09-scale-and-teams.md): big teams, merge conflicts, multi-repo, frontend, model transitions
 
-**Root `AGENTS.md` must point to `acf/AGENTS.md`.** The root file also holds non-negotiable rules for tools that load only the root file. If your tool uses `CLAUDE.md`, `.github/copilot-instructions.md`, or Cursor rules, that file must point to root `AGENTS.md`.
-
-ACF works with any language and stack. The guardrails are plain Markdown files. Only the enforcement (linters, boundary rules, mutation testing) uses your own toolchain.
+Filled samples: [examples/billing-service](examples/billing-service/), [examples/subscription-service](examples/subscription-service/).
 
 ## Directory layout
 
@@ -91,47 +88,57 @@ In a project that uses ACF, the files look like this:
 
 ```
 project-root/
-├── AGENTS.md                 # non-negotiable rules + pointer + overrides
-├── CODING_STANDARDS.md       # short, tools enforce most rules (project-owned)
+├── AGENTS.md                 # slim non-negotiable rules + pointer + overrides
 ├── acf/                      # framework only — replace on upgrade
 │   ├── AGENTS.md
+│   ├── START_HERE.md         # 5-minute quick start
+│   ├── MIGRATING.md          # upgrade & migration guide
 │   ├── NOTICE.md
 │   ├── VERSION
-│   ├── guide/
-│   ├── skills/
-│   └── templates/
+│   ├── rules/                # coding & frontend rules (loaded on demand)
+│   ├── skills/               # build, probe, blind-review, session-sync, etc.
+│   ├── templates/            # tickets, KB notes, charter, evals
+│   ├── scripts/              # zero-dep sh scripts (kb-index, metrics, budget, eval)
+│   ├── pipelines/            # ready-to-use GitHub Actions & webhooks
+│   └── guide/
 ├── acf-project/              # project-owned — never replace on upgrade
 │   ├── ACF_CHARTER.md
-│   ├── metrics.md
-│   ├── ubiquitous-language/  # example: billing.md (start empty)
-│   ├── adr/                  # example: ADR-001-….md (start empty)
-│   ├── architecture/
+│   ├── CODING_STANDARDS.md   # short project coding rules
+│   ├── metrics.md            # auto-updated from PRs/CI
+│   ├── kb/                   # Obsidian-compatible OKF knowledge base
+│   │   ├── INDEX.md          # Map of Content (generated by kb-index.sh)
+│   │   ├── language/         # ubiquitous language notes
+│   │   ├── decisions/        # ADRs
+│   │   └── architecture/     # C1/C2 Mermaid views
 │   ├── evaluation-set/
-│   ├── blueprints/           # example: 2026-10-partial-refunds.md
-│   └── retrospectives/       # example: 2026-10-15.md
+│   ├── blueprints/
+│   └── retrospectives/
 └── src/
 ```
 
-Example file names in this diagram are examples only. The shipped `acf-project/` skeleton starts empty (except charter and metrics starters). See [Part 1 – Set up](acf/guide/01-set-up.md).
+Example file names in this diagram are examples only. The shipped `acf-project/` skeleton starts empty (except charter, coding standards, KB index, and metrics starters). See [acf/START_HERE.md](acf/START_HERE.md).
 
 ## Upgrade
 
-1. Read [CHANGELOG.md](CHANGELOG.md) for the new version.
-2. Replace the `acf/` directory with the new framework package. Keep [`acf/NOTICE.md`](acf/NOTICE.md) and record your changes in it.
-3. Do not touch `acf-project/`. Your language files, decision records, architecture views, charter, metrics, blueprints, retrospectives, and evaluation set stay in place.
-4. Compare root `AGENTS.md` with the new example. Merge any new non-negotiable rules. Keep your project overrides.
+1. Read [CHANGELOG.md](CHANGELOG.md) and [acf/MIGRATING.md](acf/MIGRATING.md).
+2. Re-run `install.sh` (or replace `acf/` while keeping `acf/NOTICE.md`).
+3. If upgrading from v0.1.0, run `sh acf/scripts/migrate-v0.2.sh` to move `acf-project/{ubiquitous-language,adr,architecture}` into `acf-project/kb/` with YAML frontmatter.
+4. Compare root `AGENTS.md` with `AGENTS.acf-example.md` and merge updated rules while keeping your overrides.
 
 ## What needs tooling
 
-Markdown alone does not enforce the framework. You must add these mechanisms:
+ACF ships ready-to-use GitHub Actions workflows (`acf/pipelines/github-actions/`), webhook handlers (`acf/pipelines/webhooks/`), and portable shell scripts (`acf/scripts/`):
 
-| Mechanism | What enforces it | Guide |
+| Mechanism | Included in v0.2.0 | Guide |
 | --- | --- | --- |
-| Blind review with a second model | Separate review job or model | [Part 4](acf/guide/04-verification.md) |
-| Mutation testing | CI job | [Part 4](acf/guide/04-verification.md) |
-| Architecture drift check | CI script vs C2 view | [Part 2](acf/guide/02-shared-meaning.md), [Part 7](acf/guide/07-pipeline.md) |
-| Protected-file rules | Branch protection or CODEOWNERS | [Part 7](acf/guide/07-pipeline.md), [examples/ci/CODEOWNERS](examples/ci/CODEOWNERS) |
-| Metrics | Weekly process plus CI or spreadsheet | [Part 7](acf/guide/07-pipeline.md) |
+| PR & guardrail checks | `acf/pipelines/github-actions/acf-pr-checks.yml` | [Part 7](acf/guide/07-pipeline.md) |
+| Blind review with a second model | `acf/pipelines/github-actions/acf-blind-review.yml` | [Part 4](acf/guide/04-verification.md) |
+| Automated metrics from PRs/CI | `acf/pipelines/github-actions/acf-metrics.yml` + `collect-metrics.sh` | [Part 7](acf/guide/07-pipeline.md) |
+| Per-ticket budget check | `acf/scripts/collect-metrics.sh --check-budget` | [Part 7](acf/guide/07-pipeline.md) |
+| Knowledge base index & links | `acf/scripts/kb-index.sh` | [Part 2](acf/guide/02-shared-meaning.md) |
+| Model evaluation harness | `acf/scripts/eval-model.sh` | [Part 9](acf/guide/09-scale-and-teams.md) |
+| Webhook automation | `acf/pipelines/webhooks/handle-webhook.sh` | [Part 7](acf/guide/07-pipeline.md) |
+| Permission-gated paths | [examples/ci/CODEOWNERS](examples/ci/CODEOWNERS) | [Part 7](acf/guide/07-pipeline.md) |
 
 ## Repository structure
 

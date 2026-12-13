@@ -5,7 +5,7 @@
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/Gabrielx23/agentic-coding-framework/main/install.sh | sh
-#   curl -fsSL .../install.sh | sh -s -- --ref v0.1.0 --dir ./my-project
+#   curl -fsSL .../install.sh | sh -s -- --ref v0.2.0 --profile brownfield --dir ./my-project
 #
 # Rules:
 #   acf/          framework files. Installed, or replaced on upgrade.
@@ -17,6 +17,8 @@ set -eu
 REPO="Gabrielx23/agentic-coding-framework"
 REF="main"
 DIR="."
+PROFILE=""
+MINIMAL=0
 DRY_RUN=0
 YES=0
 
@@ -25,18 +27,23 @@ usage() {
 ACF installer
 
 Options:
-  --ref <tag|branch>   Version to install (default: main). Example: v0.1.0
-  --dir <path>         Project directory (default: current directory)
-  --dry-run            Show what the installer would do. Change nothing.
-  --yes                Do not ask before replacing an existing acf/ directory
-  -h, --help           Show this help
+  --ref <tag|branch>         Version to install (default: main). Example: v0.2.0
+  --profile <greenfield|brownfield>
+                             Project profile (auto-detected or prompted if omitted)
+  --dir <path>               Project directory (default: current directory)
+  --minimal                  Skip acf/guide/ (keep START_HERE.md, rules, skills, templates, scripts)
+  --dry-run                  Show what the installer would do. Change nothing.
+  --yes, -y                  Non-interactive mode (accept defaults & replace acf/)
+  -h, --help                 Show this help
 EOF
 }
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --ref) REF="${2:?--ref needs a value}"; shift 2 ;;
+    --profile) PROFILE="${2:?--profile needs greenfield or brownfield}"; shift 2 ;;
     --dir) DIR="${2:?--dir needs a value}"; shift 2 ;;
+    --minimal) MINIMAL=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --yes|-y) YES=1; shift ;;
     -h|--help) usage; exit 0 ;;
@@ -47,6 +54,22 @@ done
 say()  { printf '%s\n' "$*"; }
 step() { printf '  %s\n' "$*"; }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
+
+can_prompt() {
+  [ "$DRY_RUN" -eq 0 ] && [ "$YES" -eq 0 ] && (exec </dev/tty) 2>/dev/null
+}
+
+ask() {
+  prompt="$1"
+  default="$2"
+  if can_prompt; then
+    printf '  %s [%s]: ' "$prompt" "$default" >/dev/tty
+    read -r ans </dev/tty 2>/dev/null || ans=""
+    if [ -n "$ans" ]; then printf '%s' "$ans"; else printf '%s' "$default"; fi
+  else
+    printf '%s' "$default"
+  fi
+}
 
 command -v tar >/dev/null 2>&1 || fail "tar is required."
 if command -v curl >/dev/null 2>&1; then
@@ -60,6 +83,21 @@ fi
 [ -d "$DIR" ] || fail "Directory not found: $DIR"
 DIR=$(cd "$DIR" && pwd)
 
+# Auto-detect greenfield vs brownfield when --profile is not specified.
+if [ -z "$PROFILE" ]; then
+  if [ -d "$DIR/src" ] || [ -f "$DIR/package.json" ] || [ -f "$DIR/go.mod" ] || [ -f "$DIR/Cargo.toml" ] || [ -f "$DIR/pyproject.toml" ] || [ -f "$DIR/pom.xml" ]; then
+    DETECTED_PROFILE="brownfield"
+  else
+    DETECTED_PROFILE="greenfield"
+  fi
+  PROFILE=$(ask "Project profile (greenfield/brownfield)" "$DETECTED_PROFILE")
+fi
+
+case "$PROFILE" in
+  greenfield|brownfield) ;;
+  *) fail "Invalid --profile: $PROFILE (expected greenfield or brownfield)" ;;
+esac
+
 # Download the requested version into a temporary directory.
 TMP=$(mktemp -d 2>/dev/null || mktemp -d -t acf)
 trap 'rm -rf "$TMP"' EXIT INT TERM
@@ -71,6 +109,7 @@ esac
 
 say "ACF installer"
 say "  Version: $REF"
+say "  Profile: $PROFILE"
 say "  Project: $DIR"
 [ "$DRY_RUN" -eq 1 ] && say "  Mode:    dry run (no changes)"
 say ""
@@ -103,17 +142,29 @@ if [ -d "$DIR/acf" ]; then
   if [ -f "$DIR/acf/NOTICE.md" ]; then run cp "$DIR/acf/NOTICE.md" "$TMP/NOTICE.keep"; fi
   run rm -rf "$DIR/acf"
   run cp -R "$SRC/acf" "$DIR/acf"
+  if [ "$MINIMAL" -eq 1 ]; then run rm -rf "$DIR/acf/guide"; fi
   if [ -f "$TMP/NOTICE.keep" ]; then run cp "$TMP/NOTICE.keep" "$DIR/acf/NOTICE.md"; fi
   step "Replaced acf/ ($OLD_VERSION -> $NEW_VERSION)."
 else
   run cp -R "$SRC/acf" "$DIR/acf"
+  if [ "$MINIMAL" -eq 1 ]; then run rm -rf "$DIR/acf/guide"; fi
   step "Installed acf/ (version $NEW_VERSION)."
 fi
 
 # 2. Project-owned files: create only what is missing. Never overwrite.
 CREATED=0
+CHARTER_NEW=0
+[ -e "$DIR/acf-project/ACF_CHARTER.md" ] || CHARTER_NEW=1
+
 for item in $(cd "$SRC/acf-project" && find . -mindepth 1 | sort); do
-  target="$DIR/acf-project/${item#./}"
+  rel="${item#./}"
+  # Greenfield profile skips evaluation-set and retrospectives until needed.
+  if [ "$PROFILE" = "greenfield" ]; then
+    case "$rel" in
+      evaluation-set|evaluation-set/*|retrospectives|retrospectives/*) continue ;;
+    esac
+  fi
+  target="$DIR/acf-project/$rel"
   if [ -d "$SRC/acf-project/$item" ]; then
     [ -d "$target" ] || { run mkdir -p "$target"; CREATED=1; }
   elif [ ! -e "$target" ]; then
@@ -123,9 +174,42 @@ for item in $(cd "$SRC/acf-project" && find . -mindepth 1 | sort); do
   fi
 done
 if [ "$CREATED" -eq 1 ]; then
-  step "Created missing parts of acf-project/. Existing files were not touched."
+  step "Created missing parts of acf-project/ ($PROFILE profile). Existing files untouched."
 else
   step "acf-project/ is complete. Nothing changed."
+fi
+
+# 2b. Interactive charter fill when ACF_CHARTER.md was just created.
+if [ "$CHARTER_NEW" -eq 1 ] && [ "$DRY_RUN" -eq 0 ] && [ -f "$DIR/acf-project/ACF_CHARTER.md" ]; then
+  say ""
+  say "Configuring acf-project/ACF_CHARTER.md (press Enter to keep defaults):"
+  DEFAULT_NAME=$(basename "$DIR")
+  PROJ_NAME=$(ask "Project name" "$DEFAULT_NAME")
+  REPO_MODE=$(ask "Repository mode (single-repo/multi-repo)" "single-repo")
+  BUILD_MODEL=$(ask "Build model" "claude-sonnet-4")
+  REVIEW_MODEL=$(ask "Blind-review model (different family)" "gemini-2.5-pro")
+  DEFAULT_BUDGET=$(ask "Default ticket budget (USD)" "3.00")
+
+  awk \
+    -v pname="$PROJ_NAME" \
+    -v prof="$PROFILE" \
+    -v rmode="$REPO_MODE" \
+    -v bmod="$BUILD_MODEL" \
+    -v rmod="$REVIEW_MODEL" \
+    -v budg="$DEFAULT_BUDGET" '
+    {
+      gsub(/\[project-name\]/, pname)
+      gsub(/greenfield \| brownfield/, prof)
+      gsub(/single-repo \| multi-repo/, rmode)
+      if ($0 ~ /^\| Build \|/) { print "| Build | " bmod " | latest |"; next }
+      if ($0 ~ /^\| Blind review \|/) { print "| Blind review | " rmod " | latest |"; next }
+      if ($0 ~ /^\| Build from spec \|/) { print "| Build from spec | 150000 | " budg " | 75% | 100% |"; next }
+      if ($0 ~ /^\| Frontend build \|/) { print "| Frontend build | 150000 | " budg " | 75% | 100% |"; next }
+      print
+    }
+  ' "$DIR/acf-project/ACF_CHARTER.md" > "$TMP/charter.md"
+  mv "$TMP/charter.md" "$DIR/acf-project/ACF_CHARTER.md"
+  step "Filled acf-project/ACF_CHARTER.md."
 fi
 
 # 3. Root AGENTS.md: create only if missing.
@@ -138,14 +222,44 @@ else
   step "Created AGENTS.md."
 fi
 
+# 4. Auto-wire existing agent tool files so ACF works immediately.
+wire_pointer() {
+  tool_file="$1"
+  if [ -f "$tool_file" ]; then
+    if ! grep -q 'AGENTS.md' "$tool_file" 2>/dev/null; then
+      if [ "$DRY_RUN" -eq 1 ]; then
+        step "[dry run] append AGENTS.md pointer to $tool_file"
+      else
+        printf '\n<!-- ACF pointer -->\nRead and obey `AGENTS.md` (and `acf/AGENTS.md`) before any other action.\n' >> "$tool_file"
+        step "Wired $tool_file -> AGENTS.md."
+      fi
+    fi
+  fi
+}
+wire_pointer "$DIR/CLAUDE.md"
+wire_pointer "$DIR/.github/copilot-instructions.md"
+wire_pointer "$DIR/.windsurfrules"
+
+# 5. Detect v0.1.0 layout and suggest migration.
+V1_DETECTED=0
+if [ -d "$DIR/acf-project/ubiquitous-language" ] || [ -d "$DIR/acf-project/adr" ] || [ -d "$DIR/acf-project/architecture" ]; then
+  V1_DETECTED=1
+fi
+
 say ""
 say "Done. Next steps:"
-say "  1. Fill acf-project/ACF_CHARTER.md and acf-project/metrics.md."
-say "  2. Add your project rules under 'Project overrides' in AGENTS.md."
-say "  3. If your tool uses CLAUDE.md, .github/copilot-instructions.md, or Cursor rules,"
-say "     point that file to AGENTS.md."
-say "  4. Protect the guardrail files with CODEOWNERS or branch rules. Sample:"
+if [ "$V1_DETECTED" -eq 1 ]; then
+  say "  * v0.1.0 layout detected! Run: sh acf/scripts/migrate-v0.2.sh --dry-run"
+  say "    See acf/MIGRATING.md for full upgrade steps."
+fi
+say "  1. Read the 5-minute cheat sheet: acf/START_HERE.md"
+if [ "$PROFILE" = "brownfield" ]; then
+  say "  2. Ask your agent: \"Run acf/skills/bootstrap.md on <active module>.\""
+else
+  say "  2. Ask your agent: \"Run acf/skills/probe.md on <first domain term>.\""
+fi
+say "  3. Optional CI pipelines: cp acf/pipelines/github-actions/acf-*.yml .github/workflows/"
+say "  4. Protect permission-gated paths with CODEOWNERS:"
 say "     https://github.com/$REPO/blob/main/examples/ci/CODEOWNERS"
-say "  5. Read the guide: acf/guide/00-key-terms.md"
 say ""
 say "ACF by Gabriel Slawski, licensed under CC BY 4.0. Keep acf/NOTICE.md."

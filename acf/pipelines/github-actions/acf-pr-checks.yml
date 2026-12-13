@@ -1,0 +1,40 @@
+name: ACF PR checks
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  acf-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check knowledge base wikilinks
+        if: hashFiles('acf-project/kb/**') != ''
+        run: sh acf/scripts/kb-index.sh --check
+
+      - name: Validate PR metrics and ticket budget
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n' "$PR_BODY" | sh acf/scripts/collect-metrics.sh --check-budget
+
+      - name: Flag permission-gated file changes
+        id: gated
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          CHANGED=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          FLAGGED=$(printf '%s\n' "$CHANGED" | grep -E '^(acf/|AGENTS\.md$|acf-project/ACF_CHARTER\.md$|acf-project/(evaluation-set|blueprints|retrospectives)/|\.github/workflows/|package-lock\.json$|pnpm-lock\.yaml$|yarn\.lock$|Cargo\.lock$|go\.sum$)' || true)
+          if [ -n "$FLAGGED" ]; then
+            echo "Permission-gated files modified:"
+            printf '%s\n' "$FLAGGED"
+            echo "Confirm that explicit human permission is recorded in the PR description."
+          fi

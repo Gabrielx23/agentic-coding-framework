@@ -1,8 +1,8 @@
 # PR description skill
 
-Makes the building agent write each pull request in one fixed structure, so reviewers understand the change quickly.
+Makes the building agent write each pull request in one fixed structure, with a machine-readable metrics block so CI updates `acf-project/metrics.md` automatically.
 
-**Inputs:** The ticket and the diff.
+**Inputs:** The ticket, the diff, session-sync results, and token/cost totals.
 
 ## Instruction
 
@@ -21,11 +21,27 @@ The exact steps for a reviewer.
 ## Not changed
 Related items that you did not change on purpose.
 
-## Guardrail changes proposed
-Proposed changes to protected files. Do not make these changes.
+## Permission-gated changes
+List any Ask-before-changing files edited, who approved them, and why (or "None").
+
+## Knowledge base updates
+List any acf-project/kb/ updates drafted by session-sync, and any unconfirmed/Proposed
+items that need human confirmation (or "None").
 
 ## New tickets
 Follow-up tickets that this work caused.
+
+<!-- acf-metrics
+ticket: <ticket-id>
+job_type: build-from-spec | frontend-build | probe | decision-record | architecture-view | refinement
+model: <model-name>
+review_model: <review-model-or-pending>
+tokens_used: <integer>
+cost_usd: <number>
+budget_usd: <number>
+rework_cycles: <integer>
+first_pass_approved: pending | true | false
+-->
 ```
 
 See [Part 4, Chapter 7](../guide/04-verification.md).

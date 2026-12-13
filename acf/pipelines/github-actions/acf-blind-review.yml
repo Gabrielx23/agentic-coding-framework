@@ -1,0 +1,53 @@
+name: ACF blind review
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  blind-review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare blind review bundle
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          mkdir -p /tmp/acf-review
+          cp acf/skills/blind-review.md /tmp/acf-review/prompt.md
+          printf '%s\n' "$PR_BODY" > /tmp/acf-review/pr-body.md
+          git diff "$BASE_SHA" "$HEAD_SHA" > /tmp/acf-review/diff.patch
+
+      - name: Run blind review model
+        env:
+          # Set repository variable ACF_BLIND_REVIEW_CMD to your model CLI command,
+          # reading /tmp/acf-review/prompt.md, pr-body.md, diff.patch and writing
+          # /tmp/acf-review/result.md. Use a different model family than the build agent.
+          ACF_BLIND_REVIEW_CMD: ${{ vars.ACF_BLIND_REVIEW_CMD }}
+          LLM_API_KEY: ${{ secrets.ACF_REVIEW_API_KEY }}
+        run: |
+          if [ -z "$ACF_BLIND_REVIEW_CMD" ]; then
+            echo "ACF_BLIND_REVIEW_CMD not configured. Skipping automated blind review."
+            printf 'Automated blind review is not configured yet. Set `vars.ACF_BLIND_REVIEW_CMD` and `secrets.ACF_REVIEW_API_KEY` to enable it.\n' > /tmp/acf-review/result.md
+          else
+            sh -c "$ACF_BLIND_REVIEW_CMD"
+          fi
+
+      - name: Post blind review comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -s /tmp/acf-review/result.md ]; then
+            gh pr comment "$PR_NUMBER" --body-file /tmp/acf-review/result.md
+          fi

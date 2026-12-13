@@ -1,0 +1,36 @@
+name: ACF automated metrics
+
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: '0 8 * * 1' # Mondays 08:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  update-metrics:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.merged == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect metrics from merged PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: sh acf/scripts/collect-metrics.sh
+
+      - name: Commit updated metrics
+        run: |
+          if git diff --quiet acf-project/metrics.md; then
+            echo "No metrics changes."
+            exit 0
+          fi
+          git config user.name "acf-metrics-bot"
+          git config user.email "acf-metrics-bot@users.noreply.github.com"
+          git add acf-project/metrics.md
+          git commit -m "chore(acf): update automated metrics"
+          git push
