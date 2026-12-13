@@ -7,8 +7,8 @@ Do not read `acf/guide/` unless asked. Load rules, skills, and templates only wh
 - **No guessing:** Stop and ask when a rule, term, or decision is missing. Show evidence (`file`, `ticket`, `doc`, or `person: <name>`); mark unverified facts `unconfirmed`.
 - **Knowledge base (`acf-project/kb/`):** Use confirmed terms (`kb/language/`) and accepted ADRs (`kb/decisions/`). Drafted ADRs stay `Proposed` until a person sets `Accepted`.
 - **Coding rules:** Read `acf/rules/coding.md` + `acf-project/CODING_STANDARDS.md` before editing code (plus `acf/rules/frontend.md` for UI).
-- **Budget:** Follow ticket budget (`ACF_CHARTER.md` default if omitted). Warn at 75%; stop and ask at 100%.
-- **Conditional gates:** Skip Blueprint for single-container < 100 LOC changes. Pause for human signoff before changing DB schemas, public APIs, or auth rules.
+- **Budget:** Follow ticket budget when metered by a runner/CI (warn at 75%; stop at 100%). Never guess token/cost numbers — write `unmetered` in interactive sessions.
+- **Conditional gates:** Use a 3-line micro-ticket (`templates/build-ticket.md`) and skip Blueprint for single-container < 100 LOC changes. Pause for human signoff before changing DB schemas, public APIs, or auth rules.
 - **Blind review:** Never review your own change. Run blind review in a fresh session with a different model family.
 
 ## Proactive session sync

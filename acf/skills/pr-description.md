@@ -36,12 +36,13 @@ ticket: <ticket-id>
 job_type: build-from-spec | frontend-build | probe | decision-record | architecture-view | refinement
 model: <model-name>
 review_model: <review-model-or-pending>
-tokens_used: <integer>
-cost_usd: <number>
-budget_usd: <number>
+tokens_used: <integer-from-runner | unmetered>
+cost_usd: <number-from-runner | unmetered>
+budget_usd: <number | unmetered>
 rework_cycles: <integer>
 first_pass_approved: pending | true | false
 -->
+Never guess or invent token/cost numbers; write `unmetered` if your harness does not report them.
 ```
 
 See [Part 4, Chapter 7](../guide/04-verification.md).

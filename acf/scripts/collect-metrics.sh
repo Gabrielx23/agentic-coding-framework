@@ -3,7 +3,7 @@
 # Modes:
 #   CI / GitHub:  sh acf/scripts/collect-metrics.sh [--since YYYY-MM-DD] [--dry-run]
 #   Local-only:   sh acf/scripts/collect-metrics.sh --local --job-type build-from-spec --tokens 45000 --cost 1.20 --budget 3.00
-#   Budget check: sh acf/scripts/collect-metrics.sh --check-budget [pr-body.md]
+#   Budget check: sh acf/scripts/collect-metrics.sh --check-budget [--strict] [pr-body.md]
 
 set -eu
 
@@ -13,6 +13,7 @@ DRY_RUN=0
 LIMIT=100
 LOCAL_MODE=0
 CHECK_BUDGET=0
+STRICT_BUDGET=0
 BUDGET_FILE=""
 JOB_TYPE="build-from-spec"
 TOKENS="0"
@@ -32,6 +33,7 @@ while [ $# -gt 0 ]; do
       CHECK_BUDGET=1; shift
       if [ $# -gt 0 ] && [ -f "$1" ]; then BUDGET_FILE="$1"; shift; fi
       ;;
+    --strict) STRICT_BUDGET=1; shift ;;
     --job-type) JOB_TYPE="${2:?--job-type needs a value}"; shift 2 ;;
     --tokens) TOKENS="${2:?--tokens needs a number}"; shift 2 ;;
     --cost) COST="${2:?--cost needs a number}"; shift 2 ;;
@@ -67,7 +69,14 @@ if [ "$CHECK_BUDGET" -eq 1 ]; then
   C=$(extract "cost_usd")
   B=$(extract "budget_usd")
   T=$(extract "tokens_used")
-  [ -n "$C" ] && [ -n "$B" ] || { printf 'Error: cost_usd and budget_usd must be set.\n' >&2; exit 1; }
+  if [ -z "$C" ] || [ "$C" = "unmetered" ] || [ "$C" = "n/a" ] || [ -z "$B" ] || [ "$B" = "unmetered" ] || [ "$B" = "n/a" ]; then
+    if [ "$STRICT_BUDGET" -eq 1 ]; then
+      printf 'Error: cost_usd and budget_usd are required in --strict mode.\n' >&2
+      exit 1
+    fi
+    printf 'Budget check skipped: unmetered interactive session (never guess token/cost numbers).\n'
+    exit 0
+  fi
   RES=$(awk -v c="$C" -v b="$B" 'BEGIN { if (b<=0) print "invalid"; else if (c/b > 1.0) print "over"; else if (c/b >= 0.75) print "warn"; else print "ok" }')
   case "$RES" in
     ok)   printf 'Budget OK: $%s / $%s (%s tokens).\n' "$C" "$B" "${T:-?}"; exit 0 ;;

@@ -18,7 +18,7 @@ REPO="Gabrielx23/agentic-coding-framework"
 REF="main"
 DIR="."
 PROFILE=""
-MINIMAL=0
+FULL=0
 DRY_RUN=0
 YES=0
 
@@ -31,7 +31,8 @@ Options:
   --profile <greenfield|brownfield>
                              Project profile (auto-detected or prompted if omitted)
   --dir <path>               Project directory (default: current directory)
-  --minimal                  Skip acf/guide/ (keep START_HERE.md, rules, skills, templates, scripts)
+  --full                     Install everything (adds acf/guide/, pipelines/, scorers/, evals, multi-repo)
+  --minimal                  Alias for default Core install (rules, core skills/templates/scripts)
   --dry-run                  Show what the installer would do. Change nothing.
   --yes, -y                  Non-interactive mode (accept defaults & replace acf/)
   -h, --help                 Show this help
@@ -43,7 +44,8 @@ while [ $# -gt 0 ]; do
     --ref) REF="${2:?--ref needs a value}"; shift 2 ;;
     --profile) PROFILE="${2:?--profile needs greenfield or brownfield}"; shift 2 ;;
     --dir) DIR="${2:?--dir needs a value}"; shift 2 ;;
-    --minimal) MINIMAL=1; shift ;;
+    --full) FULL=1; shift ;;
+    --minimal) FULL=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --yes|-y) YES=1; shift ;;
     -h|--help) usage; exit 0 ;;
@@ -116,6 +118,7 @@ esac
 say "ACF installer"
 say "  Version: $REF"
 say "  Profile: $PROFILE"
+if [ "$FULL" -eq 1 ]; then say "  Package: full"; else say "  Package: core (pass --full for guide, CI pipelines, scorers, evals)"; fi
 say "  Project: $DIR"
 [ "$DRY_RUN" -eq 1 ] && say "  Mode:    dry run (no changes)"
 say ""
@@ -134,6 +137,19 @@ SRC=$(find "$TMP" -mindepth 1 -maxdepth 1 -type d | head -n 1)
 NEW_VERSION=$(cat "$SRC/acf/VERSION" 2>/dev/null || echo "unknown")
 
 run() { if [ "$DRY_RUN" -eq 1 ]; then step "[dry run] $*"; else "$@"; fi; }
+
+prune_to_core() {
+  [ "$FULL" -eq 1 ] && return 0
+  run rm -rf "$DIR/acf/guide" "$DIR/acf/pipelines" "$DIR/acf/scorers"
+  run rm -f \
+    "$DIR/acf/scripts/eval-model.sh" \
+    "$DIR/acf/skills/model-eval.md" \
+    "$DIR/acf/skills/parallel-work.md" \
+    "$DIR/acf/skills/architecture-refinement.md" \
+    "$DIR/acf/templates/eval-case.md" \
+    "$DIR/acf/templates/model-transition.md" \
+    "$DIR/acf/templates/repos.md"
+}
 
 # 1. Framework files: install or replace acf/.
 if [ -d "$DIR/acf" ]; then
@@ -154,12 +170,12 @@ if [ -d "$DIR/acf" ]; then
   if [ -f "$DIR/acf/NOTICE.md" ]; then run cp "$DIR/acf/NOTICE.md" "$TMP/NOTICE.keep"; fi
   run rm -rf "$DIR/acf"
   run cp -R "$SRC/acf" "$DIR/acf"
-  if [ "$MINIMAL" -eq 1 ]; then run rm -rf "$DIR/acf/guide"; fi
+  prune_to_core
   if [ -f "$TMP/NOTICE.keep" ]; then run cp "$TMP/NOTICE.keep" "$DIR/acf/NOTICE.md"; fi
   step "Replaced acf/ ($OLD_VERSION -> $NEW_VERSION)."
 else
   run cp -R "$SRC/acf" "$DIR/acf"
-  if [ "$MINIMAL" -eq 1 ]; then run rm -rf "$DIR/acf/guide"; fi
+  prune_to_core
   step "Installed acf/ (version $NEW_VERSION)."
 fi
 

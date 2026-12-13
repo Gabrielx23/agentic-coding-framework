@@ -1,3 +1,19 @@
+# Build ticket templates
+
+## Micro-ticket (fast track)
+Use this 3-line format for small, single-container tasks (< 100 LOC, no DB schema, public API, or auth changes). Inherits `ACF_CHARTER.md` defaults and the context's `acf-project/kb/` guardrails automatically.
+
+```markdown
+- **Goal:** [One sentence]
+- **Done when:** [Observable check / test that proves it works]
+- **Out of scope:** [What not to touch]
+```
+
+---
+
+## Standard ticket
+
+```markdown
 ## [Short title]
 
 ### Context
@@ -10,9 +26,9 @@
 - Domain terms: …
 - Containers (C2): `[[c2-<system>]]` → …
 
-### Budget
-- Max tokens: [e.g. 150000] (or charter default)
-- Max cost (USD): [e.g. 3.00] (warn at 75%, hard stop at 100%)
+### Budget (optional — metered runners/CI)
+- Max tokens: [e.g. 150000 or unmetered]
+- Max cost (USD): [e.g. 3.00 or unmetered] (warn at 75%, hard stop at 100%)
 
 ### Goal
 One or two sentences.
@@ -34,5 +50,6 @@ The tests that must exist or that you must add. (For UI tickets: include a11y, r
 
 ### Owner
 [Name of the person who approved the ticket]
+```
 
 <!-- Template from the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

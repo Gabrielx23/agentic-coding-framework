@@ -19,6 +19,7 @@ Not every project needs every ACF artifact on day one.
 | Clarify a fuzzy business term or rule | *"Run `acf/skills/probe.md` on `<term>`."* |
 | Record an architecture decision | *"Run `acf/skills/decision-record.md` for `<decision>`."* |
 | Draw or update C1/C2 diagrams | *"Run `acf/skills/architecture-view.md`."* |
+| Implement a small bugfix / tweak (< 100 LOC) | Write a 3-line **Micro-ticket** (`Goal` / `Done when` / `Out of scope` from `acf/templates/build-ticket.md`) and run `acf/skills/build-from-spec.md`. |
 | Implement a ready ticket | *"Implement `<ticket>` using `acf/skills/build-from-spec.md`."* |
 | Implement a UI / frontend ticket | *"Implement `<ticket>` using `acf/skills/frontend-build.md`."* |
 | Review a PR independently | In a **fresh session** with a different model: *"Run `acf/skills/blind-review.md` on PR `#123`."* |

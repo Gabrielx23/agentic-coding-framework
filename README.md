@@ -48,7 +48,7 @@ The installer:
 - Walks you through filling `acf-project/ACF_CHARTER.md` (profile: **greenfield** or **brownfield**, models, per-ticket budget).
 - Auto-detects and wires `AGENTS.md` to existing tool files (`CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules`) so it works out of the box.
 
-Options: `--ref v0.2.0` (pin a version), `--profile greenfield|brownfield`, `--minimal` (omit `acf/guide/`), `--dir <path>`, `--dry-run`, `--yes`.
+Options: `--ref v0.2.0` (pin a version), `--profile greenfield|brownfield`, `--full` (also install `acf/guide/`, CI pipelines, webhooks, scorers, evals; default is lean Core), `--dir <path>`, `--dry-run`, `--yes`.
 
 To read the script before you run it:
 
@@ -80,7 +80,7 @@ sh install.sh
 - [Part 8 – Case studies](acf/guide/08-case-studies.md): a legacy billing service and a new subscription service
 - [Part 9 – Scale, teams, and multi-repo](acf/guide/09-scale-and-teams.md): big teams, merge conflicts, multi-repo, frontend, model transitions
 
-Filled samples: [examples/billing-service](examples/billing-service/), [examples/subscription-service](examples/subscription-service/).
+Filled samples: [examples/billing-service](examples/billing-service/), [examples/subscription-service](examples/subscription-service/), [examples/ci](examples/ci/), [examples/before-after-metrics.md](examples/before-after-metrics.md).
 
 ## Directory layout
 
