@@ -1,0 +1,74 @@
+name: ACF blind review
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  blind-review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare blind review bundle from base branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          MUTATION_REPORT: ${{ vars.ACF_MUTATION_REPORT_PATH }}
+        run: |
+          mkdir -p /tmp/acf-review
+          # Read reviewer prompt and KB guardrails from BASE_SHA so a PR cannot rewrite its own reviewer.
+          git show "$BASE_SHA:acf/skills/blind-review.md" > /tmp/acf-review/prompt.md
+          if git cat-file -e "$BASE_SHA:acf-project/kb" 2>/dev/null; then
+            git archive "$BASE_SHA" acf-project/kb | tar -x -C /tmp/acf-review
+          fi
+          if [ -n "$MUTATION_REPORT" ] && [ -f "$MUTATION_REPORT" ]; then
+            cp "$MUTATION_REPORT" /tmp/acf-review/mutation-report.txt
+          fi
+          printf '%s\n' "$PR_BODY" > /tmp/acf-review/pr-body.md
+          git diff "$BASE_SHA" "$HEAD_SHA" > /tmp/acf-review/diff.patch
+
+      - name: Run blind review model
+        env:
+          # Set repository variable ACF_BLIND_REVIEW_CMD to your model CLI command.
+          # Inputs in /tmp/acf-review/: prompt.md, pr-body.md, diff.patch, acf-project/kb/,
+          # and optional mutation-report.txt. Write the review to /tmp/acf-review/result.md
+          # ending with: Result: APPROVE | REQUEST CHANGES | NEEDS HUMAN REVIEW.
+          ACF_BLIND_REVIEW_CMD: ${{ vars.ACF_BLIND_REVIEW_CMD }}
+          LLM_API_KEY: ${{ secrets.ACF_REVIEW_API_KEY }}
+        run: |
+          if [ -z "$ACF_BLIND_REVIEW_CMD" ]; then
+            echo "ACF_BLIND_REVIEW_CMD not configured."
+            printf 'Automated blind review is not configured. Set `vars.ACF_BLIND_REVIEW_CMD` and `secrets.ACF_REVIEW_API_KEY`.\n\nResult: NEEDS HUMAN REVIEW\n' > /tmp/acf-review/result.md
+          else
+            sh -c "$ACF_BLIND_REVIEW_CMD"
+          fi
+
+      - name: Post blind review comment and enforce verdict
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ ! -s /tmp/acf-review/result.md ]; then
+            echo "Error: blind review produced no output." >&2
+            exit 1
+          fi
+          gh pr comment "$PR_NUMBER" --body-file /tmp/acf-review/result.md
+          VERDICT=$(grep -E '^Result:[[:space:]]*(APPROVE|REQUEST CHANGES|NEEDS HUMAN REVIEW)' /tmp/acf-review/result.md | tail -n 1 || true)
+          case "$VERDICT" in
+            "Result: APPROVE"*)
+              echo "Blind review verdict: APPROVE"
+              ;;
+            *)
+              echo "Blind review did not approve (${VERDICT:-missing Result line})." >&2
+              exit 1
+              ;;
+          esac

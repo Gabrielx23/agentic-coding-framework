@@ -34,7 +34,7 @@ Read acf/AGENTS.md before any other action. Obey it.
 
 An agent drafts the language file and the first decision record from the codebase and a short seed note. Items without evidence stay unconfirmed. A named domain expert confirms meaning and merges. The same agent drafts the C1 and C2 views with the architecture view skill.
 
-**acf-project/ubiquitous-language/billing.md** (only the terms for the next work):
+**acf-project/kb/language/billing.md** (only the terms for the next work):
 
 ```markdown
 ## Invoice
@@ -48,7 +48,7 @@ Definition: Money that is returned to a Customer for a paid Invoice.
 Rules and states: At this time, only full refunds exist.
 ```
 
-**acf-project/adr/ADR-001-status-field.md**:
+**acf-project/kb/decisions/ADR-001-status-field.md**:
 
 ```markdown
 # ADR-001: Explicit status on Invoice
@@ -74,9 +74,9 @@ Commit these files and add a code-owners rule for them.
 
 ### Day 1 – Architecture views
 
-An agent runs the architecture view skill on the repository. It finds two deployable units, one database schema, and one payment-provider client. It cannot find who uses the reports, so it asks. The team answers the questions and corrects one element. Then the views are committed to `acf-project/architecture/`.
+An agent runs the architecture view skill on the repository. It finds two deployable units, one database schema, and one payment-provider client. It cannot find who uses the reports, so it asks. The team answers the questions and corrects one element. Then the views are committed to `acf-project/kb/architecture/`.
 
-**acf-project/architecture/c1-billing.md**:
+**acf-project/kb/architecture/c1-billing.md**:
 
 ```mermaid
 C4Context
@@ -91,7 +91,7 @@ C4Context
   Rel(provider, billing, "Sends payment results", "Webhook")
 ```
 
-**acf-project/architecture/c2-billing.md**:
+**acf-project/kb/architecture/c2-billing.md**:
 
 ```mermaid
 C4Container
@@ -201,7 +201,7 @@ Set ADR-001 to "Superseded by ADR-002". The agent opens a pull request. A person
 ## Lock the full-refund behaviour
 
 ### Context
-Bounded context: billing (acf-project/ubiquitous-language/billing.md)
+Bounded context: billing (acf-project/kb/language/billing.md)
 
 ### Guardrails
 - Decision records: ADR-002
@@ -233,7 +233,7 @@ A build ticket moves the refund calculation into a pure function in the Invoice 
 ## Implement the partial-refund calculation
 
 ### Context
-Bounded context: billing (acf-project/ubiquitous-language/billing.md)
+Bounded context: billing (acf-project/kb/language/billing.md)
 
 ### Guardrails
 - Decision records: ADR-002
@@ -304,7 +304,7 @@ Read acf/AGENTS.md before any other action. Obey it.
 
 An agent drafts the language file, the first decision record, and the C1/C2 views. The team gives a short product goal as initial input. A person corrects one actor label and merges.
 
-**acf-project/ubiquitous-language/subscriptions.md**:
+**acf-project/kb/language/subscriptions.md**:
 
 ```markdown
 ## Subscription
@@ -317,7 +317,7 @@ Rules and states: pending, active, or cancelled.
 Definition: A named package of features with a fixed price.
 ```
 
-**acf-project/adr/ADR-001-aggregate-boundaries.md**:
+**acf-project/kb/decisions/ADR-001-aggregate-boundaries.md**:
 
 ```markdown
 # ADR-001: Aggregate boundaries
@@ -340,7 +340,7 @@ You can load and save each aggregate independently.
 Domain services enforce the rules between aggregates.
 ```
 
-**acf-project/architecture/c1-subscriptions.md** (drafted by an agent in the Define stage; a person corrected one actor label):
+**acf-project/kb/architecture/c1-subscriptions.md** (drafted by an agent in the Define stage; a person corrected one actor label):
 
 ```mermaid
 C4Context
@@ -352,7 +352,7 @@ C4Context
   Rel(client, subs, "Creates Subscriptions", "HTTPS, JSON")
 ```
 
-**acf-project/architecture/c2-subscriptions.md**:
+**acf-project/kb/architecture/c2-subscriptions.md**:
 
 ```mermaid
 C4Container

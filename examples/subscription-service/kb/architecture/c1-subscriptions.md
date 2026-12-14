@@ -1,3 +1,15 @@
+---
+id: c1-subscriptions
+type: architecture
+level: c1
+context: subscriptions
+status: confirmed
+approver: Product owner (example)
+tags: [architecture, c1, subscriptions]
+links: ["[[c2-subscriptions]]", "[[subscriptions]]"]
+updated: 2026-10-01
+---
+
 # Subscriptions – C1
 
 Drafted by an agent in the Define stage. A person confirmed actor labels.

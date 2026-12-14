@@ -1,10 +1,10 @@
 # ACF charter
 
-## Scope
-
-The pipeline can build a ticket that satisfies the Definition of Ready. The build runs in a sandbox under all automated checks and a blind review. The result is a clean pull request that a person can approve with high confidence.
-
-Agents draft ubiquitous language, decision records, and C1/C2 views with evidence. People must confirm meaning and decisions, then approve merges. Drafts go through blind review.
+## Project profile
+- **Project:** [project-name]
+- **Profile:** greenfield | brownfield
+- **Repository mode:** single-repo | multi-repo (see `acf-project/repos.md`)
+- **Pipeline mode:** ci | local-only | both (`acf/scripts/local-pipeline.sh`)
 
 ## Models
 
@@ -13,20 +13,23 @@ Agents draft ubiquitous language, decision records, and C1/C2 views with evidenc
 | Build | [name] | [version] |
 | Blind review | [name] | [version] |
 
-Do not change the model during a ticket.
-Change the model only through a controlled upgrade. See Part 0 – Key terms.
+Upgrade models only via `acf/skills/model-eval.md` + `acf/templates/model-transition.md`.
 
-## Job catalogue
+## Default ticket budgets
 
-| Job | Input | Output | Autonomy level |
+| Job type | Max tokens | Max cost (USD) | Warn / Stop |
 | --- | --- | --- | --- |
-| Probe / language draft | Term or seed notes | Pull request with language entries | 1 |
-| Decision record | Topic or seed notes | Pull request with ADR | 1 |
-| Architecture view update | Repository and guardrails | Pull request with C1/C2 views | 1 |
-| Build from spec | Ready ticket | Pull request | 1 |
-| Blind review | Pull request and its guardrails | Review result | 1 |
+| Build / Frontend | 150000 | 3.00 | 75% / 100% |
+| Probe / Define | 50000 | 1.00 | 75% / 100% |
+| Blind review | 60000 | 1.20 | 75% / 100% |
 
-Start each job type at autonomy level 1 (Supervised).
-Increase or decrease the level only from the metrics. See Chapter 11.
+## Conditional gates (when to pause or skip)
+- **Skip Blueprint:** single-container change, < 100 LOC, no new terms or ADRs.
+- **Trigger `probe`:** any unconfirmed domain term or conflicting business rule.
+- **Human signoff gate before build:** DB schema migration, public API contract change, auth/security rule change, or breaking change.
+- **Ask before changing:** `acf/`, root `AGENTS.md`, `ACF_CHARTER.md`, `evaluation-set/`, `blueprints/`, `retrospectives/`, CI config, dependency manifests, lock files.
+
+## Job catalogue (autonomy starts at level 1)
+- `bootstrap` (brownfield) · `probe` · `decision-record` · `architecture-view` · `build-from-spec` · `frontend-build` · `blind-review` · `session-sync`
 
 <!-- Template from the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

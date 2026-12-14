@@ -37,13 +37,13 @@ Use these two classes. Root `AGENTS.md` and `acf/AGENTS.md` use the same names a
 
 **Draft by pull request only.** An agent can change these only when the ticket asks for Define work. A named person confirms and merges:
 
-- `acf-project/ubiquitous-language/`
-- `acf-project/adr/`
-- `acf-project/architecture/`
+- `acf-project/kb/language/`
+- `acf-project/kb/decisions/`
+- `acf-project/kb/architecture/`
 
 Drafts must go through blind review. A person must confirm meaning and decisions, then merge.
 
-**Never change.** An agent must not change these. If a change is needed, stop and describe it in the pull request:
+**Ask before changing.** Do not edit these without explicit permission. Explain what you want to change and why, wait for approval, and proceed once granted:
 
 - all of `acf/` (framework package; replace only on upgrade)
 - root `AGENTS.md`

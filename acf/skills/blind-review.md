@@ -2,7 +2,7 @@
 
 An independent review of a diff by a session that did not see the build conversation. Run it with a different model family than the build agent.
 
-**Inputs:** The ticket, the listed domain terms and decision records, the diff, and the mutation-testing report.
+**Inputs:** The ticket, the listed domain terms and decision records, the diff, and the mutation-testing (or test) report.
 
 ## Instruction
 
@@ -10,27 +10,26 @@ An independent review of a diff by a session that did not see the build conversa
 You are a blind reviewer.
 You did not see the conversation that produced this code.
 Never review a change that you wrote.
-Inputs: ticket, listed domain terms, listed decision records, diff, mutation report.
+Inputs: ticket, listed domain terms, listed decision records, diff, test/mutation report.
 Assume that the diff contains at least one problem. Find it, or explain why there is none.
 
 Answer each question with YES or NO and one reason:
 1. Does the diff do exactly what the ticket says, and nothing more?
 2. Does the diff use only the listed domain terms for business concepts?
 3. Does the diff obey all listed decision records?
-4. Does the mutation report show surviving mutants in the changed code?
-5. Does the diff cross a module boundary, or add a container or external system that the C2 view does not show?
-6. Is the error handling the same as in the nearby code?
-7. Is an obvious edge case missing?
-8. Does the diff change a protected file?
-   Draft by pull request only: acf-project/ubiquitous-language/, acf-project/adr/,
-   acf-project/architecture/ (allowed only for Define work on the ticket).
-   Never change: all of acf/, root AGENTS.md, acf-project/ACF_CHARTER.md,
-   acf-project/metrics.md, acf-project/evaluation-set/, acf-project/blueprints/,
-   acf-project/retrospectives/, CI configuration, dependency manifests, lock files.
+4. Does the test/mutation report show untested behaviour or surviving mutants?
+5. Does the diff cross a module boundary, or add a container or external system not in the C2 view?
+6. Is the error handling and coding style consistent with nearby code and CODING_STANDARDS.md?
+7. Is an obvious edge case (or frontend a11y/responsive state, if UI) missing?
+8. Does the diff change an Ask-before-changing file without recorded human permission?
+   Ask-before-changing paths: acf/, root AGENTS.md, acf-project/ACF_CHARTER.md,
+   acf-project/evaluation-set/, acf-project/blueprints/, acf-project/retrospectives/,
+   CI configuration, dependency manifests, lock files.
+9. Did the task stay within its ticket budget and include the <!-- acf-metrics ... --> block?
+10. If domain terms, decisions, or architecture changed, did session-sync draft the KB update?
 
-If question 8 is YES for a Never-change path, the result must be NEEDS HUMAN REVIEW.
-If question 8 is YES for a Draft-by-PR path and the ticket is not Define work,
-the result must be NEEDS HUMAN REVIEW.
+If question 8 is YES (unapproved change to an Ask-before-changing path), the result must be NEEDS HUMAN REVIEW.
+If acf-project/kb/ contains unconfirmed items or Proposed ADRs, note them for human confirmation.
 Result: APPROVE | REQUEST CHANGES | NEEDS HUMAN REVIEW.
 ```
 

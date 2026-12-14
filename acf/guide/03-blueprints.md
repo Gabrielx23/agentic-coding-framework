@@ -115,7 +115,7 @@ If an agent needs a record that the ticket does not list, it must stop and ask. 
 
 ### Context
 Blueprint: [link]
-Bounded context: [name] (acf-project/ubiquitous-language/[name].md)
+Bounded context: [name] (acf-project/kb/language/[name].md)
 
 ### Guardrails
 - Decision records: ADR-002, ADR-004

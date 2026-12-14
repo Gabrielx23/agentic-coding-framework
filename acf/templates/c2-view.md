@@ -1,6 +1,21 @@
 # C2 view template
 
-Keep architecture views as text in `acf-project/architecture/`. Maximum 20 elements in one view.
+Keep architecture views as text in `acf-project/kb/architecture/`. Maximum 20 elements in one view.
+
+```markdown
+---
+id: c2-<system>
+type: architecture
+level: c2
+context: <context>
+status: unconfirmed # confirmed | unconfirmed
+approver: pending   # pending | <name>
+tags: [architecture, c2, <context>]
+links: ["[[c1-<system>]]", "[[<context>]]"]
+updated: YYYY-MM-DD
+---
+
+# <System> – C2 containers
 
 ```mermaid
 C4Container
@@ -16,8 +31,12 @@ C4Container
   Rel(app, ext, "<Verb phrase>", "<Technology>")
 ```
 
+## Evidence
+- `app`: `<file path | deployment manifest | person: name>`
+- `db`: `<file path | person: name>`
+- `ext`: `<file path | person: name>`
+```
+
 The C4 model was created by Simon Brown (https://c4model.com). See [Part 2, Chapter 5](../guide/02-shared-meaning.md).
 
----
-
-Part of the [Agentic Coding Framework](https://github.com/Gabrielx23/agentic-coding-framework) · © 2026 Gabriel Slawski · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+<!-- Template from the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

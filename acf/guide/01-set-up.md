@@ -9,9 +9,9 @@ Before the first ticket, add these items to the repository:
 - **AGENTS.md** (project root): Non-negotiable rules, a pointer to `acf/AGENTS.md`, and project overrides.
 - **acf/**: The framework package (read-only for projects). It holds `AGENTS.md`, `guide/`, `skills/`, `templates/`, `NOTICE.md`, and `VERSION`.
 - **acf-project/**: Project-owned data. Agents draft language, decision records, and architecture views here. People confirm meaning and decisions.
-- **acf-project/ubiquitous-language/**: One file for each bounded context. Agents draft the terms with evidence. A named domain expert must approve each file.
-- **acf-project/adr/**: The decision records. Agents draft each record as `Proposed`. Only a named person can set `Accepted`.
-- **acf-project/architecture/**: The C1 and C2 views. Agents draft the views with evidence. People confirm unconfirmed elements.
+- **acf-project/kb/language/**: One file for each bounded context. Agents draft the terms with evidence. A named domain expert must approve each file.
+- **acf-project/kb/decisions/**: The decision records. Agents draft each record as `Proposed`. Only a named person can set `Accepted`.
+- **acf-project/kb/architecture/**: The C1 and C2 views. Agents draft the views with evidence. People confirm unconfirmed elements.
 - **acf-project/** pipeline files: At the beginning, create these items:
 
 | Path | Create now | Content |
@@ -39,12 +39,12 @@ Read acf/AGENTS.md before any other action. Obey it.
 - If information is missing, stop. Ask. Do not invent a rule.
 - Do not edit any file under acf/.
 
-## Protected files
-### Draft by pull request only
-- acf-project/ubiquitous-language/, acf-project/adr/, acf-project/architecture/
+## Permission-gated files
+### Proactive draft (confirm before merge)
+- acf-project/kb/ (language, decisions, architecture, raw), acf-project/metrics.md
 
-### Never change
-- all of acf/, root AGENTS.md, charter, metrics, evaluation-set, blueprints,
+### Ask before changing
+- all of acf/, root AGENTS.md, charter, evaluation-set, blueprints,
   retrospectives, CI, dependency manifests, lock files
 
 ## Project overrides
@@ -76,23 +76,26 @@ The guardrail files are Markdown files in the repository. They have versions, li
 
 ```
 project-root/
-├── AGENTS.md                 # non-negotiable rules + pointer + overrides
-├── CODING_STANDARDS.md       # short, tools enforce most rules
+├── AGENTS.md                 # slim non-negotiable rules + pointer + overrides
 ├── acf/                      # framework only (replace on upgrade)
 │   ├── AGENTS.md
+│   ├── START_HERE.md
 │   ├── NOTICE.md
 │   ├── VERSION
-│   ├── guide/
+│   ├── rules/
 │   ├── skills/
-│   └── templates/
+│   ├── templates/
+│   └── scripts/
 ├── acf-project/              # project-owned data (never replace on upgrade)
 │   ├── ACF_CHARTER.md
+│   ├── CODING_STANDARDS.md
 │   ├── metrics.md
-│   ├── ubiquitous-language/
-│   │   └── <context>.md      # example name only; start empty
-│   ├── adr/
-│   │   └── ADR-001-….md      # example name only; start empty
-│   ├── architecture/
+│   ├── kb/                   # Obsidian-compatible OKF knowledge base
+│   │   ├── INDEX.md
+│   │   ├── raw/              # raw docs & transcripts -> kb-ingest
+│   │   ├── language/         # <context>.md
+│   │   ├── decisions/        # ADR-001-….md
+│   │   └── architecture/     # c1-*.md, c2-*.md
 │   ├── evaluation-set/
 │   ├── blueprints/
 │   └── retrospectives/

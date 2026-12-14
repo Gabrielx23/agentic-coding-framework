@@ -1,13 +1,11 @@
 # Framework metrics
 
-Add one row each week, separately for each job type.
+> Auto-updated from merged PRs and CI by `acf/scripts/collect-metrics.sh` (or `acf-metrics.yml`). Manual rows are allowed if you do not run CI yet.
 
-| Week | Job type | First-pass approval rate | Rework rate | Review escape rate | Review override rate | Cycle time | Cost per merged ticket | Autonomy level |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-W01 | Build from spec | | | | | | | 1 |
+| Week | Job type | PRs merged | First-pass approval rate | Avg rework cycles | Review escape rate | Median cycle time (h) | Avg tokens / PR | Avg cost (USD) | Budget breaches | Autonomy level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-W01 | build-from-spec | 0 | - | 0 | 0% | - | 0 | 0.00 | 0 | 1 |
 
-Copy this file to `acf-project/metrics.md`. See [Part 7, Chapter 11](../guide/07-pipeline.md).
+See [Part 7, Chapter 11](../guide/07-pipeline.md).
 
----
-
-Part of the [Agentic Coding Framework](https://github.com/Gabrielx23/agentic-coding-framework) · © 2026 Gabriel Slawski · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+<!-- Template from the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->
