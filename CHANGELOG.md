@@ -2,6 +2,18 @@
 
 All notable changes to the Agentic Coding Framework are recorded here.
 
+## [0.2.1] – 2026-12-14
+
+### Added
+
+- Idempotent `acf/skills/configure.md` skill (included in Core) for first-time setup and later reconfiguration (local pipeline `local-checks.sh`, Git `pre-push` hook, CI workflows, CODEOWNERS, multi-repo, models, and budgets).
+
+### Changed
+
+- Simplified `install.sh` to zero-prompt on fresh install and hand off configuration to `acf/skills/configure.md`.
+- Defaulted ticket budgets in `ACF_CHARTER.md` to `unmetered` for subscription tools (Claude Code, Cursor, agy, Copilot), keeping USD budgets optional for API-metered runners.
+- Updated `acf/AGENTS.md`, `acf/START_HERE.md`, and `README.md` to make `configure.md` the main setup entry point.
+
 ## [0.2.0] – 2026-12-13
 
 ### Breaking

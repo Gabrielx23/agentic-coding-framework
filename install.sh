@@ -57,22 +57,6 @@ say()  { printf '%s\n' "$*"; }
 step() { printf '  %s\n' "$*"; }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 
-can_prompt() {
-  [ "$DRY_RUN" -eq 0 ] && [ "$YES" -eq 0 ] && (exec </dev/tty) 2>/dev/null
-}
-
-ask() {
-  prompt="$1"
-  default="$2"
-  if can_prompt; then
-    printf '  %s [%s]: ' "$prompt" "$default" >/dev/tty
-    read -r ans </dev/tty 2>/dev/null || ans=""
-    if [ -n "$ans" ]; then printf '%s' "$ans"; else printf '%s' "$default"; fi
-  else
-    printf '%s' "$default"
-  fi
-}
-
 command -v tar >/dev/null 2>&1 || fail "tar is required."
 if command -v curl >/dev/null 2>&1; then
   fetch() { curl -fsSL "$1" -o "$2"; }
@@ -88,11 +72,10 @@ DIR=$(cd "$DIR" && pwd)
 # Auto-detect greenfield vs brownfield when --profile is not specified.
 if [ -z "$PROFILE" ]; then
   if [ -d "$DIR/src" ] || [ -f "$DIR/package.json" ] || [ -f "$DIR/go.mod" ] || [ -f "$DIR/Cargo.toml" ] || [ -f "$DIR/pyproject.toml" ] || [ -f "$DIR/pom.xml" ]; then
-    DETECTED_PROFILE="brownfield"
+    PROFILE="brownfield"
   else
-    DETECTED_PROFILE="greenfield"
+    PROFILE="greenfield"
   fi
-  PROFILE=$(ask "Project profile (greenfield/brownfield)" "$DETECTED_PROFILE")
 fi
 
 case "$PROFILE" in
@@ -181,8 +164,6 @@ fi
 
 # 2. Project-owned files: create only what is missing. Never overwrite.
 CREATED=0
-CHARTER_NEW=0
-[ -e "$DIR/acf-project/ACF_CHARTER.md" ] || CHARTER_NEW=1
 
 for item in $(cd "$SRC/acf-project" && find . -mindepth 1 | sort); do
   rel="${item#./}"
@@ -205,42 +186,6 @@ if [ "$CREATED" -eq 1 ]; then
   step "Created missing parts of acf-project/ ($PROFILE profile). Existing files untouched."
 else
   step "acf-project/ is complete. Nothing changed."
-fi
-
-# 2b. Interactive charter fill when ACF_CHARTER.md was just created.
-if [ "$CHARTER_NEW" -eq 1 ] && [ "$DRY_RUN" -eq 0 ] && [ -f "$DIR/acf-project/ACF_CHARTER.md" ]; then
-  say ""
-  say "Configuring acf-project/ACF_CHARTER.md (press Enter to keep defaults):"
-  DEFAULT_NAME=$(basename "$DIR")
-  PROJ_NAME=$(ask "Project name" "$DEFAULT_NAME")
-  REPO_MODE=$(ask "Repository mode (single-repo/multi-repo)" "single-repo")
-  BUILD_MODEL=$(ask "Build model name" "[name]")
-  BUILD_VER=$(ask "Build model pinned version" "[version]")
-  REVIEW_MODEL=$(ask "Blind-review model name (different family)" "[name]")
-  REVIEW_VER=$(ask "Blind-review model pinned version" "[version]")
-  DEFAULT_BUDGET=$(ask "Default ticket budget (USD)" "3.00")
-
-  awk \
-    -v pname="$PROJ_NAME" \
-    -v prof="$PROFILE" \
-    -v rmode="$REPO_MODE" \
-    -v bmod="$BUILD_MODEL" \
-    -v bver="$BUILD_VER" \
-    -v rmod="$REVIEW_MODEL" \
-    -v rver="$REVIEW_VER" \
-    -v budg="$DEFAULT_BUDGET" '
-    {
-      gsub(/\[project-name\]/, pname)
-      gsub(/greenfield \| brownfield/, prof)
-      gsub(/single-repo \| multi-repo/, rmode)
-      if ($0 ~ /^\| Build \|/) { print "| Build | " bmod " | " bver " |"; next }
-      if ($0 ~ /^\| Blind review \|/) { print "| Blind review | " rmod " | " rver " |"; next }
-      if ($0 ~ /^\| Build \/ Frontend \|/) { print "| Build / Frontend | 150000 | " budg " | 75% / 100% |"; next }
-      print
-    }
-  ' "$DIR/acf-project/ACF_CHARTER.md" > "$TMP/charter.md"
-  mv "$TMP/charter.md" "$DIR/acf-project/ACF_CHARTER.md"
-  step "Filled acf-project/ACF_CHARTER.md."
 fi
 
 # 3. Root AGENTS.md: create only if missing.
@@ -290,24 +235,15 @@ if [ -d "$DIR/acf-project/ubiquitous-language" ] || [ -d "$DIR/acf-project/adr" 
 fi
 
 say ""
-say "Done. Next steps:"
+say "Done. Next step:"
 if [ "$V1_DETECTED" -eq 1 ]; then
-  say "  * v0.1.0 layout detected! Run: sh acf/scripts/migrate-v0.2.sh --dry-run"
-  say "    See acf/MIGRATING.md for full upgrade steps."
+  say "  * v0.1.0 layout detected! Migrate first: sh acf/scripts/migrate-v0.2.sh --dry-run"
+  say "    (See acf/MIGRATING.md for details.)"
 fi
-say "  1. Open acf/START_HERE.md"
-if [ "$PROFILE" = "brownfield" ]; then
-  say "  2. Ask your agent: \"Run acf/skills/bootstrap.md on <active module>.\""
-else
-  say "  2. Ask your agent: \"Run acf/skills/probe.md on <first domain term>.\""
-fi
-if [ "$FULL" -eq 1 ]; then
-  say "  3. Optional CI pipelines: cp acf/pipelines/github-actions/acf-*.yml .github/workflows/"
-else
-  say "  3. Local pipeline (no CI needed): sh acf/scripts/local-pipeline.sh --install-hook"
-  say "     (Re-run with --full to also install acf/guide/, CI pipelines, webhooks, scorers, and evals.)"
-fi
-say "  4. Protect permission-gated paths with CODEOWNERS:"
-say "     https://github.com/$REPO/blob/main/examples/ci/CODEOWNERS"
+say "  Open your coding agent and say:"
+say "    \"Run acf/skills/configure.md\""
+say ""
+say "  The agent will detect your stack, configure your local/CI pipeline, and set up"
+say "  your first KB step. (Manual reference: acf/START_HERE.md)"
 say ""
 say "ACF by Gabriel Slawski, licensed under CC BY 4.0. Keep acf/NOTICE.md."

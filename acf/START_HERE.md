@@ -13,6 +13,7 @@ Short reference for daily work. Open chapters in `acf/guide/` only when you need
 
 | Task | Prompt or command |
 | --- | --- |
+| First-time setup or reconfigure ACF later | "Run `acf/skills/configure.md`." |
 | Set up ACF on an existing repo | "Run `acf/skills/bootstrap.md` on `<folder or service>`." |
 | Ingest docs or transcripts into the KB | Drop files into `acf-project/kb/raw/` and run `acf/skills/kb-ingest.md`. |
 | Clarify a business term or rule | "Run `acf/skills/probe.md` on `<term>`." |

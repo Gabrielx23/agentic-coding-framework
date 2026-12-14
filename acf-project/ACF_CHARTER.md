@@ -15,13 +15,14 @@
 
 Upgrade models only via `acf/skills/model-eval.md` + `acf/templates/model-transition.md`.
 
-## Default ticket budgets
+## Default ticket budgets (optional, for API-metered runners)
+Leave `unmetered` when using subscription tools (Claude Code, Cursor, agy, Copilot).
 
 | Job type | Max tokens | Max cost (USD) | Warn / Stop |
 | --- | --- | --- | --- |
-| Build / Frontend | 150000 | 3.00 | 75% / 100% |
-| Probe / Define | 50000 | 1.00 | 75% / 100% |
-| Blind review | 60000 | 1.20 | 75% / 100% |
+| Build / Frontend | unmetered | unmetered | - |
+| Probe / Define | unmetered | unmetered | - |
+| Blind review | unmetered | unmetered | - |
 
 ## Conditional gates (when to pause or skip)
 - **Skip Blueprint:** single-container change, < 100 LOC, no new terms or ADRs.
