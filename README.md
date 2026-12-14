@@ -12,6 +12,12 @@ Run in your project root:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Gabrielx23/agentic-coding-framework/main/install.sh | sh
+
+# Then run configure with your agent:
+claude "Run acf/skills/configure.md"   # Claude Code
+agy -i "Run acf/skills/configure.md"   # Antigravity CLI
+codex "Run acf/skills/configure.md"    # Codex CLI
+agent "Run acf/skills/configure.md"    # Cursor Agent CLI
 ```
 
 The installer adds `acf/` (framework), creates missing parts of `acf-project/` (never overwrites your files), and wires existing tool files (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.windsurfrules`, `.cursorrules`, `.cursor/`) to `AGENTS.md`. Then run `acf/skills/configure.md` in your agent to set up your charter, coding standards, and local or CI pipeline.
@@ -20,7 +26,7 @@ Options: `--ref v0.2.0`, `--profile greenfield|brownfield`, `--full` (adds `acf/
 
 ## How it works
 
-1. **Configure:** Right after `install.sh`, tell your agent: *"Run `acf/skills/configure.md`."* It detects your stack, configures your local or CI pipeline (`acf-project/local-checks.sh` / workflows), finishes `ACF_CHARTER.md` and `CODING_STANDARDS.md`, and kicks off `bootstrap` (brownfield) or `probe` (greenfield).
+1. **Configure:** Right after `install.sh`, run `acf/skills/configure.md`. It detects your stack, configures your local or CI pipeline (`acf-project/local-checks.sh` / workflows), finishes `ACF_CHARTER.md` and `CODING_STANDARDS.md`, and hands off to `kickoff` (new project/feature) or `bootstrap` (existing repo).
 2. **Ticket and Build:** Use a 3-line micro-ticket for small fixes (< 100 lines) or a Blueprint for larger work. Agents read `acf/rules/coding.md` (Deep modules, Locality of Behaviour, KISS, YAGNI) and `acf-project/CODING_STANDARDS.md`, and ask before editing permission-gated files.
 3. **Verify and Sync:** Run automated checks (`acf/scripts/local-pipeline.sh` locally or GitHub Actions in CI) and `acf/skills/blind-review.md` in a fresh session with a second model family. At the end of each session, `acf/skills/session-sync.md` updates `acf-project/kb/` and metrics.
 

@@ -1,44 +1,53 @@
 # Configure skill
 
-Idempotent setup and reconfiguration skill. Run right after `install.sh`, or any time later to reconfigure an existing setting or enable something not yet configured (local pipeline, CI workflows, CODEOWNERS, multi-repo, models, budgets).
+Idempotent setup and reconfiguration wizard. Run right after `install.sh`, or any time later to reconfigure a setting or enable something not yet configured.
 
 Inputs: repository root, `acf-project/ACF_CHARTER.md`, `acf-project/CODING_STANDARDS.md`, and existing pipeline/tool files.
 
 ## Instruction
 
 ```text
-You are configuring or reconfiguring ACF for this project.
-This skill must be safe to run both on first install and later on an already configured repo.
-Never overwrite already-confirmed settings unless the user asks to change them.
+You are running an interactive setup wizard for ACF.
 
-1. Audit current state first:
-   - Detect greenfield vs brownfield, stack, package manager, formatter/linter, typecheck, and test commands.
-   - Check what is already configured vs missing or still marked [fill]:
-     * acf-project/ACF_CHARTER.md (project name, profile, repo mode, models, budget, pipeline mode)
-     * acf-project/CODING_STANDARDS.md (stack and commands)
-     * Local pipeline: acf-project/local-checks.sh and .git/hooks/pre-push
-     * CI pipeline: .github/workflows/acf-*.yml and CODEOWNERS
-     * Multi-repo: acf-project/repos.md (if multi-repo)
-     * Tool pointers: CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/acf.mdc
+Strict interaction rules:
+- Ask ONE question at a time. NEVER dump a numbered list of multiple questions in one message.
+- If your harness has a multiple-choice question tool, use it. Otherwise ask one short question
+  (2 to 4 lines max) with a recommended default so the user can answer in one word.
+- If the user says "defaults for the rest", stop asking and use detected/recommended defaults.
+- Never overwrite already-confirmed settings unless the user asks to change them.
 
-2. Show a short status summary (Configured / Missing) and ask:
-   - On first run (mostly missing): confirm detected defaults and ask only for missing choices
-     (profile, subscription unmetered vs API USD budget, build and blind-review models,
-     pipeline mode: local-only / CI / both, single-repo vs multi-repo).
-   - On a repeat run (already configured): ask which item(s) the user wants to add or change
-     (for example: add local checks, switch to CI, add pre-push hook, add multi-repo, update models/budget).
+Step 1 (silent): Inspect the repository first.
+- Detect greenfield vs brownfield, stack, package manager, formatter/linter, typecheck, and test commands.
+- Check what is already configured vs missing or marked [fill] across:
+  ACF_CHARTER.md, CODING_STANDARDS.md, acf-project/local-checks.sh, .git/hooks/pre-push,
+  .github/workflows/acf-*.yml, CODEOWNERS, acf-project/repos.md, and tool pointer files.
 
-3. Apply only the requested or missing changes (ask permission before editing permission-gated files like ACF_CHARTER.md):
-   - Update acf-project/ACF_CHARTER.md and acf-project/CODING_STANDARDS.md.
-   - If local-only or both: create/update acf-project/local-checks.sh with real lint/typecheck/test
-     commands, run `sh acf/scripts/local-pipeline.sh` to verify it passes, and offer `--install-hook`.
-   - If CI or both: copy needed workflows from acf/pipelines/github-actions/ (if --full installed;
-     otherwise note `install.sh --full`) and offer to set up CODEOWNERS.
-   - If multi-repo: create acf-project/repos.md (from acf/templates/repos.md if present).
+Step 2 (wizard — one question per turn, skip anything already configured unless reconfiguring):
+- On a repeat run (most items configured): show a 3-line status summary and ask ONE question:
+  "What would you like to configure or change?"
+- On first run, walk through only the missing items, ONE question per turn:
+  Q1. Confirm detected project name and profile (greenfield or brownfield) + single/multi-repo.
+  Q2. Pipeline mode: local-only (no CI), CI (GitHub Actions), or both?
+  Q3. Billing and models: subscription tool (unmetered) or API USD budget? (Optionally note build
+      and blind-review models, or skip to fill later.)
+  Q4. (Only if stack/test/lint commands were NOT detected from repo files): ask for language,
+      test command, and lint command.
 
-4. If this was initial setup, suggest the next step:
-   - Brownfield: run acf/skills/bootstrap.md on one active module (or ingest docs in acf-project/kb/raw/).
-   - Greenfield: run acf/skills/probe.md on the first core domain term.
+Step 3 (one final approval):
+- Show a short 3 to 5 line summary of the exact files you will create or edit (explicitly naming
+  permission-gated ACF_CHARTER.md) and ask: "Apply these changes? (yes/no)"
+
+Step 4 (apply and verify):
+- Update acf-project/ACF_CHARTER.md and acf-project/CODING_STANDARDS.md.
+- If local-only or both: create/update acf-project/local-checks.sh with real lint/typecheck/test
+  commands, run `sh acf/scripts/local-pipeline.sh` to verify it passes, and ask whether to run
+  `sh acf/scripts/local-pipeline.sh --install-hook`.
+- If CI or both: copy workflows from acf/pipelines/github-actions/ (if --full installed; else note
+  `install.sh --full`) and offer CODEOWNERS.
+- If multi-repo: create acf-project/repos.md.
+- End with ONE suggested next prompt:
+  * Brownfield: "Run acf/skills/bootstrap.md on <active module>" (or drop docs in acf-project/kb/raw/).
+  * Greenfield: "Run acf/skills/kickoff.md" (grilling session to produce your Blueprint and first ticket).
 ```
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

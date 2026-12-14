@@ -6,7 +6,7 @@ Short reference for daily work. Open chapters in `acf/guide/` only when you need
 
 | Profile | Start with | Skip until later |
 | --- | --- | --- |
-| Greenfield (new repo) | `ACF_CHARTER.md`, `CODING_STANDARDS.md`, first `kb/language/` file, `build-from-spec`, `blind-review` | `evaluation-set/`, `retrospectives/`, multi-repo manifest |
+| Greenfield (new repo) | `ACF_CHARTER.md`, `CODING_STANDARDS.md`, run `acf/skills/kickoff.md`, then `build-from-spec` and `blind-review` | `evaluation-set/`, `retrospectives/`, multi-repo manifest |
 | Brownfield (existing repo) | `ACF_CHARTER.md`, run `acf/skills/bootstrap.md` on one active area, draft its C2 view and language, then `build-from-spec` and `blind-review` | Documenting the entire repo up front; adopt one bounded context at a time |
 
 ## 2. Common tasks
@@ -14,6 +14,7 @@ Short reference for daily work. Open chapters in `acf/guide/` only when you need
 | Task | Prompt or command |
 | --- | --- |
 | First-time setup or reconfigure ACF later | "Run `acf/skills/configure.md`." |
+| Start a new project or plan a new feature | "Run `acf/skills/kickoff.md`." |
 | Set up ACF on an existing repo | "Run `acf/skills/bootstrap.md` on `<folder or service>`." |
 | Ingest docs or transcripts into the KB | Drop files into `acf-project/kb/raw/` and run `acf/skills/kb-ingest.md`. |
 | Clarify a business term or rule | "Run `acf/skills/probe.md` on `<term>`." |

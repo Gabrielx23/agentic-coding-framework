@@ -2,6 +2,17 @@
 
 All notable changes to the Agentic Coding Framework are recorded here.
 
+## [0.2.2] – 2026-12-14
+
+### Added
+
+- `acf/skills/kickoff.md` (included in Core): one-question-at-a-time grilling session ("What do you want to build?") to reach mutual understanding and produce a Blueprint and/or ready tickets.
+
+### Changed
+
+- Rewrote `acf/skills/configure.md` as a strict one-question-at-a-time wizard (never dumps a wall of questions; supports "defaults for the rest").
+- Updated `install.sh` and `README.md` with verified, copy-pasteable CLI commands for Claude Code (`claude`), Antigravity (`agy -i`), Codex (`codex`), and Cursor Agent CLI (`agent`).
+
 ## [0.2.1] – 2026-12-14
 
 ### Added
