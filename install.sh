@@ -214,8 +214,10 @@ if [ "$CHARTER_NEW" -eq 1 ] && [ "$DRY_RUN" -eq 0 ] && [ -f "$DIR/acf-project/AC
   DEFAULT_NAME=$(basename "$DIR")
   PROJ_NAME=$(ask "Project name" "$DEFAULT_NAME")
   REPO_MODE=$(ask "Repository mode (single-repo/multi-repo)" "single-repo")
-  BUILD_MODEL=$(ask "Build model" "claude-sonnet-4")
-  REVIEW_MODEL=$(ask "Blind-review model (different family)" "gemini-2.5-pro")
+  BUILD_MODEL=$(ask "Build model name" "[name]")
+  BUILD_VER=$(ask "Build model pinned version" "[version]")
+  REVIEW_MODEL=$(ask "Blind-review model name (different family)" "[name]")
+  REVIEW_VER=$(ask "Blind-review model pinned version" "[version]")
   DEFAULT_BUDGET=$(ask "Default ticket budget (USD)" "3.00")
 
   awk \
@@ -223,16 +225,17 @@ if [ "$CHARTER_NEW" -eq 1 ] && [ "$DRY_RUN" -eq 0 ] && [ -f "$DIR/acf-project/AC
     -v prof="$PROFILE" \
     -v rmode="$REPO_MODE" \
     -v bmod="$BUILD_MODEL" \
+    -v bver="$BUILD_VER" \
     -v rmod="$REVIEW_MODEL" \
+    -v rver="$REVIEW_VER" \
     -v budg="$DEFAULT_BUDGET" '
     {
       gsub(/\[project-name\]/, pname)
       gsub(/greenfield \| brownfield/, prof)
       gsub(/single-repo \| multi-repo/, rmode)
-      if ($0 ~ /^\| Build \|/) { print "| Build | " bmod " | latest |"; next }
-      if ($0 ~ /^\| Blind review \|/) { print "| Blind review | " rmod " | latest |"; next }
-      if ($0 ~ /^\| Build from spec \|/) { print "| Build from spec | 150000 | " budg " | 75% | 100% |"; next }
-      if ($0 ~ /^\| Frontend build \|/) { print "| Frontend build | 150000 | " budg " | 75% | 100% |"; next }
+      if ($0 ~ /^\| Build \|/) { print "| Build | " bmod " | " bver " |"; next }
+      if ($0 ~ /^\| Blind review \|/) { print "| Blind review | " rmod " | " rver " |"; next }
+      if ($0 ~ /^\| Build \/ Frontend \|/) { print "| Build / Frontend | 150000 | " budg " | 75% / 100% |"; next }
       print
     }
   ' "$DIR/acf-project/ACF_CHARTER.md" > "$TMP/charter.md"

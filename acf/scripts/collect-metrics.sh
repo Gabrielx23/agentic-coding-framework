@@ -1,7 +1,7 @@
 #!/bin/sh
 # ACF metrics & budget tool (zero dependencies beyond POSIX sh; gh only needed for GitHub PR mode).
 # Modes:
-#   CI / GitHub:  sh acf/scripts/collect-metrics.sh [--since YYYY-MM-DD] [--dry-run]
+#   CI / GitHub:  sh acf/scripts/collect-metrics.sh [--since YYYY-MM-DD | --all] [--dry-run]
 #   Local-only:   sh acf/scripts/collect-metrics.sh --local --job-type build-from-spec --tokens 45000 --cost 1.20 --budget 3.00
 #   Budget check: sh acf/scripts/collect-metrics.sh --check-budget [--strict] [pr-body.md]
 
@@ -9,6 +9,7 @@ set -eu
 
 METRICS_FILE="acf-project/metrics.md"
 SINCE=""
+ALL_TIME=0
 DRY_RUN=0
 LIMIT=100
 LOCAL_MODE=0
@@ -25,6 +26,7 @@ APPROVED="true"
 while [ $# -gt 0 ]; do
   case "$1" in
     --since) SINCE="${2:?--since needs YYYY-MM-DD}"; shift 2 ;;
+    --all) ALL_TIME=1; shift ;;
     --metrics-file) METRICS_FILE="${2:?--metrics-file needs a path}"; shift 2 ;;
     --limit) LIMIT="${2:?--limit needs a number}"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
@@ -109,10 +111,16 @@ if [ "$LOCAL_MODE" -eq 1 ]; then
   exit 0
 fi
 
-# Mode 3: GitHub PR aggregation.
+# Mode 3: GitHub PR aggregation (defaults to Monday of the current ISO week unless --since or --all is set).
 command -v gh >/dev/null 2>&1 || { printf 'Error: gh CLI is required (or pass --local for offline mode).\n' >&2; exit 1; }
 TMP=$(mktemp -d 2>/dev/null || mktemp -d -t acf-metrics)
 trap 'rm -rf "$TMP"' EXIT INT TERM
+
+if [ -z "$SINCE" ] && [ "$ALL_TIME" -eq 0 ]; then
+  DOW=$(date -u +%u)
+  OFFSET=$((DOW - 1))
+  SINCE=$(date -u -d "-${OFFSET} days" +%Y-%m-%d 2>/dev/null || date -u -v-"${OFFSET}"d +%Y-%m-%d)
+fi
 
 QUERY="is:merged"
 [ -n "$SINCE" ] && QUERY="$QUERY merged:>=$SINCE"

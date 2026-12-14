@@ -19,10 +19,12 @@ During or at the end of every session, run [skills/session-sync.md](skills/sessi
 - Draft and confirm before merge: `acf-project/kb/`, `acf-project/metrics.md`.
 
 ## Skills and tools
+Items marked `(--full)` are installed only with `install.sh --full`; skip them if absent.
+
 - Setup and Define: [bootstrap](skills/bootstrap.md), [kb-ingest](skills/kb-ingest.md), [probe](skills/probe.md), [decision-record](skills/decision-record.md), [architecture-view](skills/architecture-view.md)
 - Build and Verify: [build-from-spec](skills/build-from-spec.md), [frontend-build](skills/frontend-build.md), [pr-description](skills/pr-description.md), [blind-review](skills/blind-review.md), [session-sync](skills/session-sync.md)
-- Scale and Improve: [parallel-work](skills/parallel-work.md), [architecture-refinement](skills/architecture-refinement.md), [model-eval](skills/model-eval.md), [session-score](scorers/session-score.md)
-- Templates: `acf/templates/` (`build-ticket`, `definition-of-ready`, `blueprint`, `language-entry`, `adr`, `c2-view`, `acf-charter`, `coding-standards`, `metrics`, `repos`, `eval-case`, `model-transition`)
-- Pipelines: `acf/pipelines/` (GitHub Actions, webhooks) and `acf/scripts/local-pipeline.sh` (local, no CI)
+- Scale and Improve `(--full)`: [parallel-work](skills/parallel-work.md), [architecture-refinement](skills/architecture-refinement.md), [model-eval](skills/model-eval.md), [session-score](scorers/session-score.md)
+- Templates: `acf/templates/` (`build-ticket`, `definition-of-ready`, `blueprint`, `language-entry`, `adr`, `c2-view`, `acf-charter`, `coding-standards`, `metrics`; `(--full)`: `repos`, `eval-case`, `model-transition`)
+- Pipelines: `acf/scripts/local-pipeline.sh` (local, no CI) and `acf/pipelines/` `(--full)` (GitHub Actions, webhooks)
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0): https://github.com/Gabrielx23/agentic-coding-framework -->

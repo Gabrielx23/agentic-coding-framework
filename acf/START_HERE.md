@@ -22,8 +22,8 @@ Short reference for daily work. Open chapters in `acf/guide/` only when you need
 | Implement a standard ticket | "Implement `<ticket>` using `acf/skills/build-from-spec.md`." |
 | Implement a UI ticket | "Implement `<ticket>` using `acf/skills/frontend-build.md`." |
 | Review a pull request | In a fresh session with a different model: "Run `acf/skills/blind-review.md` on PR `#123`." |
-| Test a new model before switching | "Run `acf/skills/model-eval.md` comparing `<candidate>` vs `<current>`." |
-| Coordinate parallel work | "Follow `acf/skills/parallel-work.md` for this blueprint." |
+| Test a new model before switching `(--full)` | "Run `acf/skills/model-eval.md` comparing `<candidate>` vs `<current>`." |
+| Coordinate parallel work `(--full)` | "Follow `acf/skills/parallel-work.md` for this blueprint." |
 
 ## 3. Daily loop
 
@@ -40,7 +40,9 @@ Define (probe, ADR, C2) -> Blueprint (small ready tickets) -> Build -> Blind rev
 - Knowledge base index: `sh acf/scripts/kb-index.sh`
 - Metrics: collected from merged pull requests by `acf-metrics.yml`, or offline via `acf/scripts/collect-metrics.sh --local`.
 
-## 5. Guide chapters
+## 5. Guide chapters `(--full)`
+
+Installed when you run `install.sh --full` (also browsable in the upstream repo):
 
 | Topic | Chapter |
 | --- | --- |

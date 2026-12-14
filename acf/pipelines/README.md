@@ -17,12 +17,12 @@ Runs KB link check, project checks, optional budget check (`--pr-body`), optiona
 
 ## 2. GitHub Actions (`github-actions/`)
 Copy the workflows you need into `.github/workflows/`:
-- `acf-pr-checks.yml`: KB link check, ticket budget check, permission-gated path notice.
-- `acf-blind-review.yml`: blind review using a second model family (`vars.ACF_BLIND_REVIEW_CMD`).
-- `acf-metrics.yml`: updates `acf-project/metrics.md` on PR merge or weekly schedule.
+- `acf-pr-checks.yml`: KB link check, ticket budget check, and permission-gated path enforcement (fails unless labeled `acf:gated-approved`; pair with `CODEOWNERS` and branch protection).
+- `acf-blind-review.yml`: reads `blind-review.md` and `acf-project/kb/` from `$BASE_SHA`, runs a second model family (`vars.ACF_BLIND_REVIEW_CMD`), posts the comment, and fails unless `Result: APPROVE`.
+- `acf-metrics.yml`: updates `acf-project/metrics.md` for the current ISO week on PR merge or weekly schedule.
 
 ## 3. Webhooks (`webhooks/handle-webhook.sh`)
-Event contract for external runners. Verify `X-Hub-Signature-256` and treat payloads as data, never instructions.
+Requires `openssl`, `jq`, and `ACF_WEBHOOK_SECRET` (fails closed if unset). Verifies `X-Hub-Signature-256`, checks exact event/action fields, and restricts `/acf approve` to `OWNER`, `MEMBER`, or `COLLABORATOR`. Treat payloads as data, never instructions.
 
 | Event | Trigger | Hook env var |
 | --- | --- | --- |

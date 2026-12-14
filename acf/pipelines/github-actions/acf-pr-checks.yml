@@ -2,11 +2,11 @@ name: ACF PR checks
 
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
 
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
 
 jobs:
   acf-checks:
@@ -25,16 +25,26 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: printf '%s\n' "$PR_BODY" | sh acf/scripts/collect-metrics.sh --check-budget
 
-      - name: Flag permission-gated file changes
-        id: gated
+      - name: Enforce permission-gated file changes
+        # Note: pair this check with CODEOWNERS + branch protection so only maintainers
+        # can approve or label `acf:gated-approved` on gated paths.
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: |
           CHANGED=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
-          FLAGGED=$(printf '%s\n' "$CHANGED" | grep -E '^(acf/|AGENTS\.md$|acf-project/ACF_CHARTER\.md$|acf-project/(evaluation-set|blueprints|retrospectives)/|\.github/workflows/|package-lock\.json$|pnpm-lock\.yaml$|yarn\.lock$|Cargo\.lock$|go\.sum$)' || true)
+          FLAGGED=$(printf '%s\n' "$CHANGED" | grep -E '^(acf/|AGENTS\.md$|acf-project/ACF_CHARTER\.md$|acf-project/(evaluation-set|blueprints|retrospectives)/|\.github/workflows/|(\.github/|docs/)?CODEOWNERS$|package\.json$|package-lock\.json$|pnpm-lock\.yaml$|yarn\.lock$|pyproject\.toml$|requirements[^/]*\.txt$|go\.mod$|go\.sum$|Cargo\.toml$|Cargo\.lock$|Gemfile(\.lock)?$|pom\.xml$|build\.gradle(\.kts)?$)' || true)
           if [ -n "$FLAGGED" ]; then
             echo "Permission-gated files modified:"
             printf '%s\n' "$FLAGGED"
-            echo "Confirm that explicit human permission is recorded in the PR description."
+            case ",$PR_LABELS," in
+              *,acf:gated-approved,*)
+                echo "Approved via acf:gated-approved label."
+                ;;
+              *)
+                echo "Error: permission-gated files changed without maintainer label 'acf:gated-approved'." >&2
+                exit 1
+                ;;
+            esac
           fi
