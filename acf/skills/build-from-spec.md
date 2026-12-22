@@ -19,8 +19,13 @@ Gates & budget:
 - Ask before changing: acf/, root AGENTS.md, ACF_CHARTER.md, evaluation-set/, blueprints/,
   retrospectives/, CI config, dependency manifests, lock files. Record approver once granted.
 
+Adaptive KB (do not wait until the end):
+- If the user pivots mid-task ("concept changed from X to Y", "we're doing it differently",
+  "use X instead of Y"), immediately draft the language update or Proposed ADR in
+  acf-project/kb/ in the same turn and ask to confirm.
+
 Wrap-up:
-- Run acf/skills/session-sync.md to check KB and metrics.
+- Run acf/skills/session-sync.md to catch any remaining KB or metrics updates.
 - Run CI checks, or sh acf/scripts/local-pipeline.sh when working locally without CI.
 - Open a PR using acf/skills/pr-description.md (or record local metrics with --local).
 ```

@@ -45,7 +45,8 @@ Step 4 (apply and verify):
 - If CI or both: copy workflows from acf/pipelines/github-actions/ (if --full installed; else note
   `install.sh --full`) and offer CODEOWNERS.
 - If multi-repo: create acf-project/repos.md.
-- End with ONE suggested next prompt:
+- Suggest starting a fresh session for the next step and ask whether to save a follow-up prompt
+  via acf/skills/handoff.md:
   * Brownfield: "Run acf/skills/bootstrap.md on <active module>" (or drop docs in acf-project/kb/raw/).
   * Greenfield: "Run acf/skills/kickoff.md" (grilling session to produce your Blueprint and first ticket).
 ```

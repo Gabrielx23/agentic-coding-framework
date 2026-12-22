@@ -18,10 +18,13 @@ Do not edit these without explicit permission. State what you want to change and
 - `acf-project/evaluation-set/`, `acf-project/blueprints/`, `acf-project/retrospectives/`
 - CI configuration, dependency manifests, lock files
 
-### Draft and confirm before merge
-Update these during or after a session when code or decisions change (see `acf/skills/session-sync.md`). Run `probe` for unconfirmed domain terms. A named person confirms and merges:
+### Draft and confirm before merge (act immediately, do not wait to be asked)
+Whenever the user changes a domain concept/term, changes an approach/decision ("we're doing it differently", "use X instead of Y"), or changes system components, **immediately** draft the update in the same turn (do not wait for end of session):
 
-- `acf-project/kb/` (ubiquitous language, ADRs, C1/C2 views)
+- `acf-project/kb/language/` (concept/term/rule changed -> update note, run `probe` if unclear)
+- `acf-project/kb/decisions/` (approach/pattern/stack changed -> create `Proposed` ADR, supersede old ADR if any, ask to accept)
+- `acf-project/kb/architecture/` (service/DB/API changed -> update C1/C2 view)
+- `acf-project/spikes/` (technical spikes and exploratory research; never create ad-hoc `docs/` or `notes/` folders)
 - `acf-project/metrics.md` (updated by CI on pull request merge, or locally with permission)
 
 ## Project overrides

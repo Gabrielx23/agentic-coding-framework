@@ -2,6 +2,17 @@
 
 All notable changes to the Agentic Coding Framework are recorded here.
 
+## [0.2.3] – 2026-12-22
+
+### Added
+
+- `acf/skills/handoff.md` and `acf-project/handoffs/`: suggests starting a fresh session at natural handoff points, saves a short follow-up prompt when requested, and deletes the file automatically once the new session reads it.
+- `acf-project/spikes/`: dedicated directory for technical spikes and exploratory research, paired with an explicit rule in `AGENTS.md` and `acf/AGENTS.md` not to create ad-hoc `docs/`, `notes/`, or `specs/` folders outside `acf-project/`.
+
+### Changed
+
+- Added immediate inline KB triggers directly in always-loaded `AGENTS.md` and `acf/AGENTS.md` (and reinforced in `build-from-spec.md`, `frontend-build.md`, and `blind-review.md`) so concept, approach, or architecture changes draft language updates, `Proposed` ADRs, or C2 updates in the same turn instead of waiting for end of session.
+
 ## [0.2.2] – 2026-12-14
 
 ### Added

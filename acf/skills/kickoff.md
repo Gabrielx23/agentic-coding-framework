@@ -29,8 +29,8 @@ Wrap-up:
    - Small single-container task (< 100 lines): one 3-line micro-ticket (acf/templates/build-ticket.md).
    - Larger project or feature: a Blueprint in acf-project/blueprints/<slug>.md (ask permission
      before writing to blueprints/) plus the first 1 to 3 ready tickets.
-3. End with the exact command/prompt to build Ticket #1 using acf/skills/build-from-spec.md
-   (or acf/skills/frontend-build.md for UI).
+3. Suggest starting a fresh session to build Ticket #1, and ask whether to save the
+   follow-up prompt into acf-project/handoffs/ using acf/skills/handoff.md.
 ```
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

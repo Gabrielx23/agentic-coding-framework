@@ -36,6 +36,8 @@ At the end of every task (and mid-session if a new domain concept or architectur
 
 Decide what needs updating, prepare the draft, and ask for confirmation or run probe
 where meaning is unconfirmed. If nothing in the KB changed, state that in one line.
+Finally, suggest starting a fresh session for the next task and ask whether to save
+a follow-up prompt using acf/skills/handoff.md.
 ```
 
 <!-- Based on the Agentic Coding Framework by Gabriel Slawski (CC BY 4.0) -->

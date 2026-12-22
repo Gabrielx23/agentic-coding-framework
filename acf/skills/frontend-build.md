@@ -17,9 +17,10 @@ Read acf/rules/coding.md, acf/rules/frontend.md, and acf-project/CODING_STANDARD
 4. Ensure keyboard navigation, semantic HTML, focus states, and labels (a11y).
 5. Write behaviour-focused tests (and Storybook/Playwright/snapshot updates if the repo uses them).
 6. Stay within the ticket's token/cost budget (warn at 75%, stop at 100%).
-7. Before finishing, run acf/skills/session-sync.md to check whether KB terms, C2 views,
-   or PR metrics need updating.
-8. Open a pull request using acf/skills/pr-description.md, including verification steps
+7. If the user pivots mid-task on a domain term or UI/architecture approach, immediately
+   draft the language update or Proposed ADR in acf-project/kb/ in the same turn.
+8. Before finishing, run acf/skills/session-sync.md to catch any remaining KB or metrics updates.
+9. Open a pull request using acf/skills/pr-description.md, including verification steps
    for both desktop and mobile viewports (or screenshots/recordings when applicable).
 ```
 

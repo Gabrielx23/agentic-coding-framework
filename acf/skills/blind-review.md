@@ -29,6 +29,7 @@ Answer each question with YES or NO and one reason:
 10. If domain terms, decisions, or architecture changed, did session-sync draft the KB update?
 
 If question 8 is YES (unapproved change to an Ask-before-changing path), the result must be NEEDS HUMAN REVIEW.
+If question 10 is NO (a domain concept, approach, or container changed without a drafted ADR/language/C2 update in acf-project/kb/), the result must be REQUEST CHANGES.
 If acf-project/kb/ contains unconfirmed items or Proposed ADRs, note them for human confirmation.
 Result: APPROVE | REQUEST CHANGES | NEEDS HUMAN REVIEW.
 ```
