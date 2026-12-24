@@ -24,7 +24,7 @@ Whenever the user changes a domain concept/term, changes an approach/decision ("
 - `acf-project/kb/language/` (concept/term/rule changed -> update note, run `probe` if unclear)
 - `acf-project/kb/decisions/` (approach/pattern/stack changed -> create `Proposed` ADR, supersede old ADR if any, ask to accept)
 - `acf-project/kb/architecture/` (service/DB/API changed -> update C1/C2 view)
-- `acf-project/spikes/` (technical spikes and exploratory research; never create ad-hoc `docs/` or `notes/` folders)
+- `acf-project/tickets/` (build tickets and spike tickets named `spike-<slug>.md`; never create ad-hoc `docs/` or `notes/` folders)
 - `acf-project/metrics.md` (updated by CI on pull request merge, or locally with permission)
 
 ## Project overrides

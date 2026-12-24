@@ -25,6 +25,7 @@ Short reference for daily work. Open chapters in `acf/guide/` only when you need
 | Implement a UI ticket | "Implement `<ticket>` using `acf/skills/frontend-build.md`." |
 | Review a pull request | In a fresh session with a different model: "Run `acf/skills/blind-review.md` on PR `#123`." |
 | Clear context and continue in a fresh session | "Run `acf/skills/handoff.md`" (saves prompt to `acf-project/handoffs/`, auto-deleted when used). |
+| Run a multi-ticket Blueprint with subagents | "Run `acf/skills/supervisor.md` on `<blueprint>`" (auto-selected when harness supports subagents). |
 | Test a new model before switching `(--full)` | "Run `acf/skills/model-eval.md` comparing `<candidate>` vs `<current>`." |
 | Coordinate parallel work `(--full)` | "Follow `acf/skills/parallel-work.md` for this blueprint." |
 

@@ -7,8 +7,8 @@ authors:
   - given-names: Gabriel
     family-names: Slawski
 license: CC-BY-4.0
-version: 0.2.3
-date-released: 2026-12-22
+version: 0.2.4
+date-released: 2026-12-24
 repository-code: "https://github.com/Gabrielx23/agentic-coding-framework"
 keywords:
   - agentic coding

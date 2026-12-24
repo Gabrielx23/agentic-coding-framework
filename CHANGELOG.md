@@ -2,6 +2,18 @@
 
 All notable changes to the Agentic Coding Framework are recorded here.
 
+## [0.2.4] – 2026-12-24
+
+### Added
+
+- `acf/skills/supervisor.md` (included in Core): automatic Direct vs. Supervisor mode selection and subagent-to-supervisor handoff chaining using `acf-project/handoffs/` and role-matched models from `ACF_CHARTER.md`.
+- `acf-project/tickets/`: unified directory for build tickets and spike tickets (`spike-<slug>.md`).
+
+### Changed
+
+- Updated `acf/skills/handoff.md` and `acf/AGENTS.md`: always save `acf-project/handoffs/<slug>.md` when a handoff is requested (never dump a copy-paste prompt in chat), pick the exact model from `ACF_CHARTER.md`, simplify the interactive reply to `/clear` + paste (removing the 4-CLI list), and support returning handoff paths to a supervisor.
+- Replaced dedicated `acf-project/spikes/` with `acf-project/tickets/` (`spike-<slug>.md`).
+
 ## [0.2.3] – 2026-12-22
 
 ### Added

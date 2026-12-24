@@ -48,7 +48,7 @@ project-root/
     ├── ACF_CHARTER.md        # profile, models, budgets, conditional gates
     ├── CODING_STANDARDS.md   # stack conventions and core principles
     ├── metrics.md            # updated from PRs/CI or locally (--local)
-    ├── spikes/               # technical spikes and exploratory notes
+    ├── tickets/              # build tickets and spike tickets (spike-<slug>.md)
     ├── handoffs/             # temporary follow-up prompts for fresh sessions (auto-deleted when used)
     └── kb/                   # Obsidian-compatible vault (INDEX.md, raw/, language/, decisions/, architecture/)
 ```
